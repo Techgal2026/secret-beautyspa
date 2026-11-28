@@ -300,7 +300,7 @@ const About: React.FC = () => {
         <div className="about-visual">
           <div className="about-image-back">
             <img
-              src="/a.jpg"
+              src="/about5.jpeg"
               alt="Décor et accessoires de spa - Secret Beauty & Spa"
               loading="lazy"
             />
@@ -308,7 +308,7 @@ const About: React.FC = () => {
 
           <div className="about-image-front">
             <img
-              src="/about2.jpeg"
+              src="/about4.jpeg"
               alt="Soin du visage et bien-être - Secret Beauty & Spa"
               loading="lazy"
             />

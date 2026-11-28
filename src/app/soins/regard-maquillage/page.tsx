@@ -1,3 +1,4 @@
+{/*
 import ServiceCategoryPage from "@/components/ServiceCategoryPage";
 import { regardGroups } from "../../data/services";
 import Footer from "@/components/Footer";
@@ -15,3 +16,5 @@ export default function RegardPage() {
     </>
   );
 }
+
+*/}

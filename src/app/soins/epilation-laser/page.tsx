@@ -1,4 +1,5 @@
 
+{/*
 import ServiceCategoryPage from "@/components/ServiceCategoryPage";
 import { epilationGroups } from "../../data/services";
 
@@ -12,3 +13,5 @@ export default function EpilationPage() {
     />
   );
 }
+
+*/}

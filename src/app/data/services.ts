@@ -1,5 +1,5 @@
 
-export const WHATSAPP_NUMBER = "221776913230"; // Remplace par le numéro WhatsApp
+export const WHATSAPP_NUMBER = "221786346377"; 
 
 export type Service = {
   name: string;
@@ -12,112 +12,665 @@ export type ServiceGroup = {
   services: Service[];
 };
 
-export const hammamGroups: ServiceGroup[] = [
+export type ServiceCategory = {
+  title: string;
+  groups: ServiceGroup[];
+};
+
+// ======================================================
+// 1. FORFAITS INDIVIDUELS
+// ======================================================
+
+export const forfaitsIndividuelsGroups: ServiceGroup[] = [
   {
-    title: "Hammam Solo",
+    title: "Forfaits Individuels",
     services: [
-      { name: "Hammam classic + savonnage", price: "30 000 FCFA" },
-      { name: "Hammam + enveloppement", price: "55 000 FCFA" },
-      { name: "Hammam + massage 1h", price: "60 000 FCFA" },
-    ],
-  },
-  {
-    title: "Forfaits Hammam Solo",
-    services: [
-      { name: "Hammam Forfait Solo 1", price: "85 000 FCFA", description: "Hammam + enveloppement + massage 1h" },
-      { name: "Hammam Forfait Solo 2", price: "80 000 FCFA", description: "Hammam + pédicure/manucure + soin du visage" },
-      { name: "Hammam Forfait Solo 3", price: "70 000 FCFA", description: "Gommage corps + massage 1h + enveloppement" },
-      { name: "Hammam Forfait Solo 4", price: "35 000 FCFA", description: "Massage 30 min + pédicure/manucure" },
-      { name: "Hammam Forfait Solo 5", price: "130 000 FCFA", description: "Hammam + enveloppement + soin du visage + massage + pédicure/manucure" },
-    ],
-  },
-  {
-    title: "Hammam Duo",
-    services: [
-      { name: "Hammam + enveloppement Duo", price: "110 000 FCFA" },
-      { name: "Hammam + massage 1h Duo", price: "120 000 FCFA" },
-      { name: "Hammam + pédicure/manucure + massage 1h Duo", price: "160 000 FCFA" },
-      { name: "Hammam + enveloppement + massage 1h Duo", price: "170 000 FCFA" },
-      { name: "Gommage corps + massage Duo", price: "100 000 FCFA" },
-      { name: "Hammam + massage 1h + soin du visage + enveloppement Duo", price: "230 000 FCFA" },
-      { name: "Gommage corps + massage 1h + enveloppement + soin du visage Duo", price: "210 000 FCFA" },
+      {
+        name: "Hammam + soin de visage + Massage",
+        price: "95 000 FCFA",
+      },
+      {
+        name: "Hammam + Pédicure + Manucure",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Hammam + Enveloppement",
+        price: "60 000 FCFA",
+      },
+      {
+        name: "Hammam + Massage",
+        price: "65 000 FCFA",
+      },
+      {
+        name: "Gommage + Massage",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Massage (30mn) + Pédicure",
+        price: "30 000 FCFA",
+      },
     ],
   },
 ];
 
-export const epilationGroups: ServiceGroup[] = [
+// ======================================================
+// 2. SOINS INTIMES
+// ======================================================
+
+export const soinsIntimesGroups: ServiceGroup[] = [
   {
-    title: "Épilation à la cire chaude",
+    title: "Soins Intimes",
     services: [
-      { name: "Épilation aisselles", price: "5 000 FCFA" },
-      { name: "Épilation maillot simple", price: "7 000 FCFA" },
-      { name: "Épilation Brésilien", price: "10 000 FCFA" },
-      { name: "Épilation ventre", price: "5 000 FCFA" },
-      { name: "Épilation bas du dos", price: "5 000 FCFA" },
-      { name: "Épilation dos complet", price: "10 000 FCFA" },
+      {
+        name: "Soin vajacial",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Soin vajacial + épilation",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Soin aisselles",
+        price: "25 000 FCFA",
+      },
+      {
+        name: "Soin aisselles + épilation",
+        price: "30 000 FCFA",
+      },
+      {
+        name: "Soin dos",
+        price: "30 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 3. EXTENSION DE CILS (TEINTURE)
+// ======================================================
+
+export const extensionCilsGroups: ServiceGroup[] = [
+  {
+    title: "Extension de Cils",
+    services: [
+      {
+        name: "Extension de cils classic",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Réhaussement des cils",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Volume russe",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Méga volume russe",
+        price: "60 000 FCFA",
+      },
+      {
+        name: "Remplissage 15 jours",
+        price: "20 000 FCFA",
+      },
+      {
+        name: "Dépose cils",
+        price: "10 000 FCFA",
+      },
+      {
+        name: "Cils normal",
+        price: "10 000 FCFA",
+      },
     ],
   },
   {
-    title: "Épilation définitive au laser",
+    title: "Teinture",
     services: [
-      { name: "Laser menton", price: "25 000 FCFA" },
-      { name: "Laser joues", price: "20 000 FCFA" },
-      { name: "Laser visage complet", price: "60 000 FCFA" },
-      { name: "Laser aisselles", price: "25 000 FCFA" },
-      { name: "Laser maillot simple", price: "40 000 FCFA" },
-      { name: "Laser maillot Brésilien", price: "55 000 FCFA" },
-      { name: "Laser intégral", price: "70 000 FCFA" },
-      { name: "Laser demi-jambe", price: "75 000 FCFA" },
-      { name: "Laser jambe complète", price: "120 000 FCFA" },
-      { name: "Laser cuisses", price: "70 000 FCFA" },
-      { name: "Laser demi-bras", price: "50 000 FCFA" },
-      { name: "Laser bras entier", price: "70 000 FCFA" },
-      { name: "Laser ventre", price: "40 000 FCFA" },
-      { name: "Laser bas du dos", price: "40 000 FCFA" },
-      { name: "Laser dos complet", price: "70 000 FCFA" },
+      {
+        name: "Teinture cils",
+        price: "8 000 FCFA",
+      },
+      {
+        name: "Henné brown sans épilation",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Épilation sourcils + henné brown",
+        price: "20 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 4. MAQUILLAGES
+// ======================================================
+
+export const maquillagesGroups: ServiceGroup[] = [
+  {
+    title: "Maquillages Permanents",
+    services: [
+      {
+        name: "Microshading",
+        price: "100 000 FCFA",
+      },
+      {
+        name: "Retouche (1 mois après)",
+        price: "30 000 FCFA",
+      },
+      {
+        name: "Candy lips",
+        price: "150 000 FCFA",
+      },
+      {
+        name: "Piercing avec boucle",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Bijoux dentaire",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Grain de beauté",
+        price: "30 000 FCFA",
+      },
+    ],
+  },
+  {
+    title: "Maquillages Make up",
+    services: [
+      {
+        name: "Maquillage Jour",
+        price: "20 000 FCFA",
+      },
+      {
+        name: "Maquillage soirée",
+        price: "30 000 FCFA",
+      },
+      {
+        name: "Maquillage fiancée / mariée",
+        price: "50 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 5. BLANCHISSEMENT DENTAIRE
+// ======================================================
+
+export const blanchissementDentaireGroups: ServiceGroup[] = [
+  {
+    title: "Blanchissement Dentaire",
+    services: [
+      {
+        name: "Deux séances obligatoires",
+        price: "200 000 FCFA",
+        description: "Traitement en 2 séances obligatoires.",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 6. LASER (TARIFS ET FORFAITS)
+// ======================================================
+
+export const laserGroups: ServiceGroup[] = [
+  {
+    title: "Tarifs Laser",
+    services: [
+      { name: "Lèvre supérieures", price: "20 000 FCFA" },
+      { name: "Joues", price: "30 000 FCFA" },
+      { name: "Menton", price: "30 000 FCFA" },
+      { name: "Aisselles", price: "40 000 FCFA" },
+      { name: "Avant bras", price: "35 000 FCFA" },
+      { name: "Fesses", price: "35 000 FCFA" },
+      { name: "Bas du dos", price: "50 000 FCFA" },
+      { name: "Bras entiers", price: "80 000 FCFA" },
+      { name: "Demi-bras", price: "40 000 FCFA" },
+      { name: "Cuisses", price: "85 000 FCFA" },
+      { name: "Maillot échancré", price: "45 000 FCFA" },
+      { name: "Maillot classic", price: "45 000 FCFA" },
+      { name: "Maillot brésilien", price: "65 000 FCFA" },
+      { name: "Maillot intégral", price: "80 000 FCFA" },
+      { name: "Torse / Dos", price: "90 000 FCFA" },
+      { name: "Jambes complètes", price: "125 000 FCFA" },
     ],
   },
   {
     title: "Forfaits Laser",
     services: [
-      { name: "Laser Forfait 1", price: "195 000 FCFA", description: "Aisselles + maillot intégral + jambe complète" },
-      { name: "Laser Forfait 2", price: "120 000 FCFA", description: "Aisselles + maillot simple + demi-jambe" },
-      { name: "Laser Forfait 3", price: "200 000 FCFA", description: "Aisselles + maillot Brésilien + demi-bras" },
-      { name: "Laser Forfait 4", price: "200 000 FCFA", description: "Aisselles + maillot intégral + demi-jambe + bras entier" },
-      { name: "Laser Forfait 5", price: "230 000 FCFA", description: "Aisselles + maillot intégral + bras entier + jambe entière" },
-    ],
-  },
-  {
-    title: "Soin intime",
-    services: [
-      { name: "Soin aisselles", price: "20 000 FCFA" },
-      { name: "Soin aisselles + épilation", price: "25 000 FCFA" },
+      {
+        name: "Menton + cou",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Lèvre + menton + joues",
+        price: "60 000 FCFA",
+      },
+      {
+        name: "Lèvre + menton + joues + cou",
+        price: "70 000 FCFA",
+      },
+      {
+        name: "Aisselles + maillot simple + demi-jambes",
+        price: "130 000 FCFA",
+      },
+      {
+        name: "Aisselles + maillot échancré + demi-jambes",
+        price: "140 000 FCFA",
+      },
+      {
+        name: "Aisselles + maillot intégral + demi-jambes",
+        price: "165 000 FCFA",
+      },
+      {
+        name: "Aisselles + maillot simple + jambes complètes",
+        price: "185 000 FCFA",
+      },
+      {
+        name: "Aisselles + maillot échancré + jambes complètes + menton",
+        price: "210 000 FCFA",
+      },
     ],
   },
 ];
 
-export const regardGroups: ServiceGroup[] = [
+// ======================================================
+// 7. MASSAGES RELAXANTS
+// ======================================================
+
+export const massagesRelaxantsGroups: ServiceGroup[] = [
   {
-    title: "Tatouage permanent & Maquillage",
+    title: "Massages Relaxants",
     services: [
-      { name: "Microblading", price: "100 000 FCFA" },
-      { name: "Maquillage du jour", price: "35 000 FCFA" },
-      { name: "Maquillage soirée", price: "40 000 FCFA" },
-      { name: "Maquillage Mariée", price: "120 000 FCFA" },
-      { name: "Maquillage à domicile / hôtel", price: "170 000 FCFA" },
+      { name: "Bien être", price: "30 000 FCFA" },
+      { name: "Californien", price: "35 000 FCFA" },
+      { name: "Anti-Stress", price: "30 000 FCFA" },
+      { name: "Tonique", price: "35 000 FCFA" },
+      { name: "Pierre chaude relaxant", price: "35 000 FCFA" },
+      { name: "Pierre chaude tonique", price: "40 000 FCFA" },
+      { name: "Serviette chaude", price: "35 000 FCFA" },
+      { name: "Serviette chaude tonique", price: "40 000 FCFA" },
+      { name: "Amincissant", price: "30 000 FCFA" },
+      { name: "Madero thérapie", price: "35 000 FCFA" },
+      { name: "Lipocavitation", price: "35 000 FCFA" },
+      { name: "Thérapeutique", price: "50 000 FCFA" },
+      { name: "Massage dos (30mn)", price: "20 000 FCFA" },
+      { name: "Drainage jambe lourde (30mn)", price: "20 000 FCFA" },
+      { name: "Drainage corps", price: "50 000 FCFA" },
     ],
   },
   {
-    title: "Embellir le regard",
+    title: "Cures de 10 séances",
     services: [
-      { name: "Faux cils", price: "10 000 FCFA" },
-      { name: "Extensions cils", price: "30 000 FCFA" },
-      { name: "Volume russe", price: "50 000 FCFA" },
-      { name: "Dépose cils", price: "10 000 FCFA" },
-      { name: "Teinture cils", price: "8 000 FCFA" },
-      { name: "Teinture sourcils", price: "8 000 FCFA" },
-      { name: "Henné brow + épilation", price: "20 000 FCFA" },
-      { name: "Rehaussement cils", price: "35 000 FCFA" },
+      {
+        name: "Cure 10 séances post opération",
+        price: "250 000 FCFA",
+      },
+      {
+        name: "Cure 10 séances amincissant",
+        price: "250 000 FCFA",
+      },
+      {
+        name: "Cure 10 séances lipocavitation",
+        price: "300 000 FCFA",
+      },
+      {
+        name: "Cure 10 séances madero thérapie",
+        price: "300 000 FCFA",
+      },
     ],
   },
 ];
+
+// ======================================================
+// 8. ONGLERIE (DÉPOSE VERNIS ET ONGLE)
+// ======================================================
+
+export const onglerieGroups: ServiceGroup[] = [
+  {
+    title: "Onglerie",
+    services: [
+      { name: "Décoration Ongle", price: "3 000 FCFA" },
+      { name: "Pose Gel sur ongle naturel", price: "10 000 FCFA" },
+      {
+        name: "Pose Gel sur ongle naturel / semi permanent",
+        price: "15 000 FCFA",
+      },
+      { name: "Pose résine sur ongle naturel", price: "10 000 FCFA" },
+      {
+        name: "Pose résine sur ongle naturel / semi permanent",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Pose chablon sur ongle naturel / semi permanent",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Pose Gel et capsule faux ongle et semi permanent",
+        price: "25 000 FCFA",
+      },
+      {
+        name: "Pose résine et capsule faux ongle et semi permanent mains ou pieds",
+        price: "25 000 FCFA",
+      },
+      {
+        name: "Pose chablon et semi permanent",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Remplissage gel ou résine",
+        price: "20 000 FCFA",
+      },
+    ],
+  },
+  {
+    title: "Dépose vernis et ongle",
+    services: [
+      {
+        name: "Dépose semi permanent mains ou pieds",
+        price: "3 000 FCFA",
+      },
+      {
+        name: "Dépose capsule faux ongle mains ou pieds",
+        price: "5 000 FCFA",
+      },
+      {
+        name: "Dépose gel ou résine ou chablon",
+        price: "10 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 9. MANUCURE-PÉDICURE / HOMME
+// ======================================================
+
+export const manicurePedicureHommeGroups: ServiceGroup[] = [
+  {
+    title: "Manucure-Pédicure / Homme",
+    services: [
+      { name: "Manucure", price: "8 000 FCFA" },
+      { name: "Pédicure", price: "15 000 FCFA" },
+      { name: "Manucure / Pédicure", price: "20 000 FCFA" },
+      {
+        name: "Pédicure Secret beauty",
+        price: "25 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 10. PÉDICURE - MANUCURE
+// ======================================================
+
+export const pedicureManicureGroups: ServiceGroup[] = [
+  {
+    title: "Pédicure - Manucure",
+    services: [
+      { name: "Manucure Sans Vernis", price: "5 000 FCFA" },
+      { name: "Manucure Hydratation", price: "10 000 FCFA" },
+      { name: "Manucure éclaircissante", price: "10 000 FCFA" },
+      { name: "Pédicure hydratation", price: "15 000 FCFA" },
+      { name: "Pédicure paraffine lavande", price: "18 000 FCFA" },
+      { name: "Pédicure / Manucure", price: "15 000 FCFA" },
+      {
+        name: "Pédicure / Manucure / Vernis simple",
+        price: "18 000 FCFA",
+      },
+      {
+        name: "Pédicure / Manucure / henné",
+        price: "20 000 FCFA",
+      },
+      { name: "Pédicure Anti-crevasse", price: "25 000 FCFA" },
+      { name: "Pédicure Thérapeutique", price: "25 000 FCFA" },
+      { name: "Pose Vernis simple", price: "3 000 FCFA" },
+      { name: "Pose Henné", price: "3 000 FCFA" },
+      {
+        name: "Manucure avec semi permanent",
+        price: "10 000 FCFA",
+      },
+      {
+        name: "Pédicure avec semi permanent",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Pédicure / Manucure / Semi permanent",
+        price: "25 000 FCFA",
+      },
+      { name: "Paraffine Mains", price: "5 000 FCFA" },
+      { name: "Paraffine Pieds", price: "8 000 FCFA" },
+      {
+        name: "Pose vernis semi permanent mains ou pieds",
+        price: "5 000 FCFA",
+      },
+      {
+        name: "Pose vernis semi permanent mains et pieds",
+        price: "10 000 FCFA",
+      },
+      {
+        name: "Pose vernis simple et french mains ou pieds",
+        price: "5 000 FCFA",
+      },
+      {
+        name: "Pose vernis permanent et french mains ou pieds",
+        price: "10 000 FCFA",
+      },
+      {
+        name: "Pose capsule faux ongle et vernis simple",
+        price: "13 000 FCFA",
+      },
+      {
+        name: "Pose capsule faux ongle / semi permanent",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "Pose capsule faux ongle / french permanent",
+        price: "20 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// 11. SOINS DE VISAGE
+// ======================================================
+
+export const soinsVisageGroups: ServiceGroup[] = [
+  // CLASSIC
+  {
+    title: "Classic",
+    services: [
+      { name: "Soin classic", price: "30 000 FCFA" },
+      { name: "Soin hydra facial", price: "50 000 FCFA" },
+    ],
+  },
+
+  // PEAU TERNES
+  {
+    title: "Peau ternes",
+    services: [
+      { name: "Soin vitamine C", price: "35 000 FCFA" },
+      {
+        name: "Shaker Extrait de carottes glow",
+        price: "50 000 FCFA",
+      },
+      { name: "Shaker sublime or", price: "50 000 FCFA" },
+      { name: "Shaker anti-pollution", price: "45 000 FCFA" },
+      { name: "Thermique antitaches", price: "50 000 FCFA" },
+      { name: "Feuille collagène éclat", price: "50 000 FCFA" },
+      {
+        name: "Feuille extrait lumière collagène",
+        price: "50 000 FCFA",
+      },
+      { name: "Soin peeling anti-acné", price: "50 000 FCFA" },
+      { name: "Soin peeling anti-tache", price: "50 000 FCFA" },
+      { name: "Soin BB glow", price: "50 000 FCFA" },
+      { name: "Dermaplaning", price: "50 000 FCFA" },
+      { name: "Microdermabrasion", price: "50 000 FCFA" },
+      { name: "Soin microneedling", price: "60 000 FCFA" },
+    ],
+  },
+
+  // PEAU GRASSES
+  {
+    title: "Peau grasses",
+    services: [
+      {
+        name: "Soin pureté aux herbes aromatique",
+        price: "50 000 FCFA",
+      },
+      { name: "Shaker concombre", price: "45 000 FCFA" },
+    ],
+  },
+
+  // PEAUX SENSIBLES / SÈCHES
+  {
+    title: "Peaux sensibles / sèches",
+    services: [
+      { name: "Diagnostic visage", price: "10 000 FCFA" },
+      { name: "Calendula", price: "35 000 FCFA" },
+      { name: "Shaker cranberry", price: "45 000 FCFA" },
+      { name: "Shaker aloès", price: "45 000 FCFA" },
+    ],
+  },
+
+  // HYDRATANTS PROFONDS
+  {
+    title: "Hydratants profonds",
+    services: [
+      {
+        name: "Soin d'hydratation en profondeur",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Shaker acide hyaluronique",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Soin acide hyaluronique",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Lissant intensif + acide hyaluronique",
+        price: "50 000 FCFA",
+      },
+      {
+        name: "Feuille collagène à l'acide hyaluronique",
+        price: "50 000 FCFA",
+      },
+    ],
+  },
+
+  // ANTI-ÂGES
+  {
+    title: "Anti-âges",
+    services: [
+      { name: "Soin contour des yeux", price: "20 000 FCFA" },
+      {
+        name: "Soin coup d'éclat (30mn)",
+        price: "20 000 FCFA",
+      },
+      { name: "Shaker Kiwi", price: "45 000 FCFA" },
+      { name: "Pure énergie caviar", price: "50 000 FCFA" },
+      {
+        name: "Feuille collagène à l'extrait de caviar",
+        price: "60 000 FCFA",
+      },
+      {
+        name: "Soin caviar, 2 masques",
+        price: "70 000 FCFA",
+      },
+    ],
+  },
+];
+
+// ======================================================
+// CATALOGUE COMPLET DES SERVICES
+// ======================================================
+
+export const serviceCategories: ServiceCategory[] = [
+  {
+    title: "Forfaits Individuels",
+    groups: forfaitsIndividuelsGroups,
+  },
+  {
+    title: "Soins Intimes",
+    groups: soinsIntimesGroups,
+  },
+  {
+    title: "Extension de Cils (Teinture)",
+    groups: extensionCilsGroups,
+  },
+  {
+    title: "Maquillages",
+    groups: maquillagesGroups,
+  },
+  {
+    title: "Blanchissement Dentaire",
+    groups: blanchissementDentaireGroups,
+  },
+  {
+    title: "Laser (Tarifs, forfait)",
+    groups: laserGroups,
+  },
+  {
+    title: "Massage Relaxants",
+    groups: massagesRelaxantsGroups,
+  },
+  {
+    title: "Onglerie (Dépose vernis et ongle)",
+    groups: onglerieGroups,
+  },
+  {
+    title: "Manicure-Pedicure/Homme",
+    groups: manicurePedicureHommeGroups,
+  },
+  {
+    title: "Pedicure Manicure",
+    groups: pedicureManicureGroups,
+  },
+  {
+    title: "Soins de visage",
+    groups: soinsVisageGroups,
+  },
+];
+
+// ======================================================
+// FONCTION UTILITAIRE : RECHERCHER UNE CATÉGORIE
+// ======================================================
+
+export const getServiceCategory = (title: string) => {
+  return serviceCategories.find(
+    (category) =>
+      category.title.toLowerCase() === title.toLowerCase()
+  );
+};
+
+// ======================================================
+// FONCTION UTILITAIRE : RECHERCHER UN SERVICE
+// ======================================================
+
+export const getServiceByName = (name: string) => {
+  for (const category of serviceCategories) {
+    for (const group of category.groups) {
+      const service = group.services.find(
+        (item) => item.name.toLowerCase() === name.toLowerCase()
+      );
+
+      if (service) {
+        return {
+          category: category.title,
+          group: group.title,
+          ...service,
+        };
+      }
+    }
+  }
+
+  return undefined;
+};

@@ -1,4 +1,5 @@
 
+{/*
 import ServiceCategoryPage from "../../../components/ServiceCategoryPage";
 import { hammamGroups } from "../../data/services";
 
@@ -12,3 +13,5 @@ export default function HammamPage() {
     />
   );
 }
+
+*/}

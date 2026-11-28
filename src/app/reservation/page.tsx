@@ -1,179 +1,43 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Nav from "@/components/Navbar";
 
-export interface ServiceItem {
-  name: string;
-  price: string;
-  description?: string;
+// IMPORTANT : adapte ce chemin si data.ts se trouve dans un autre dossier.
+import {
+  WHATSAPP_NUMBER,
+  serviceCategories,
+  type Service,
+} from "../data/services";
+
+type SelectedService = {
+  id: string;
+  category: string;
+  group: string;
+  service: Service;
+};
+
+function getAvailableServices(): SelectedService[] {
+  return serviceCategories.flatMap((category) =>
+    category.groups.flatMap((group) =>
+      group.services.map((service) => ({
+        id: `${category.title}::${group.title}::${service.name}`,
+        category: category.title,
+        group: group.title,
+        service,
+      }))
+    )
+  );
 }
 
-const WHATSAPP_NUMBERS = ["221776913230", "221786346377"] as const;
-
-const serviceGroups: { title: string; services: ServiceItem[] }[] = [
-  {
-    title: "Épilation à la cire chaude",
-    services: [
-      { name: "Épilation aisselles", price: "5 000 FCFA" },
-      { name: "Épilation maillot simple", price: "7 000 FCFA" },
-      { name: "Épilation Brésilien", price: "10 000 FCFA" },
-      { name: "Épilation ventre", price: "5 000 FCFA" },
-      { name: "Épilation bas du dos", price: "5 000 FCFA" },
-      { name: "Épilation dos complet", price: "10 000 FCFA" },
-    ],
-  },
-  {
-    title: "Épilation définitive au laser",
-    services: [
-      { name: "Laser menton", price: "25 000 FCFA" },
-      { name: "Laser joues", price: "20 000 FCFA" },
-      { name: "Laser visage complet", price: "60 000 FCFA" },
-      { name: "Laser aisselles", price: "25 000 FCFA" },
-      { name: "Laser maillot simple", price: "40 000 FCFA" },
-      { name: "Laser maillot Brésilien", price: "55 000 FCFA" },
-      { name: "Laser intégral", price: "70 000 FCFA" },
-      { name: "Laser demi-jambe", price: "75 000 FCFA" },
-      { name: "Laser jambe complète", price: "120 000 FCFA" },
-      { name: "Laser cuisses", price: "70 000 FCFA" },
-      { name: "Laser demi-bras", price: "50 000 FCFA" },
-      { name: "Laser bras entier", price: "70 000 FCFA" },
-      { name: "Laser ventre", price: "40 000 FCFA" },
-      { name: "Laser bas du dos", price: "40 000 FCFA" },
-      { name: "Laser dos complet", price: "70 000 FCFA" },
-    ],
-  },
-  {
-    title: "Forfaits Laser",
-    services: [
-      {
-        name: "Laser Forfait 1",
-        price: "195 000 FCFA",
-        description: "Aisselles + maillot intégral + jambe complète",
-      },
-      {
-        name: "Laser Forfait 2",
-        price: "120 000 FCFA",
-        description: "Aisselles + maillot simple + demi-jambe",
-      },
-      {
-        name: "Laser Forfait 3",
-        price: "200 000 FCFA",
-        description: "Aisselles + maillot Brésilien + demi-bras",
-      },
-      {
-        name: "Laser Forfait 4",
-        price: "200 000 FCFA",
-        description: "Aisselles + maillot intégral + demi-jambe + bras entier",
-      },
-      {
-        name: "Laser Forfait 5",
-        price: "230 000 FCFA",
-        description: "Aisselles + maillot intégral + bras entier + jambe entière",
-      },
-    ],
-  },
-  {
-    title: "Tatouage permanent & Maquillage",
-    services: [
-      { name: "Microblading", price: "100 000 FCFA" },
-      { name: "Maquillage du jour", price: "35 000 FCFA" },
-      { name: "Maquillage soirée", price: "40 000 FCFA" },
-      { name: "Maquillage Mariée", price: "120 000 FCFA" },
-      { name: "Maquillage à domicile / hôtel", price: "170 000 FCFA" },
-    ],
-  },
-  {
-    title: "Embellir le regard",
-    services: [
-      { name: "Faux cils", price: "10 000 FCFA" },
-      { name: "Extensions cils", price: "30 000 FCFA" },
-      { name: "Volume russe", price: "50 000 FCFA" },
-      { name: "Dépose cils", price: "10 000 FCFA" },
-      { name: "Teinture cils", price: "8 000 FCFA" },
-      { name: "Teinture sourcils", price: "8 000 FCFA" },
-      { name: "Henné brow + épilation", price: "20 000 FCFA" },
-      { name: "Rehaussement cils", price: "35 000 FCFA" },
-    ],
-  },
-  {
-    title: "Hammam Solo",
-    services: [
-      { name: "Hammam classic + savonnage", price: "30 000 FCFA" },
-      { name: "Hammam + enveloppement", price: "55 000 FCFA" },
-      { name: "Hammam + massage 1h", price: "60 000 FCFA" },
-    ],
-  },
-  {
-    title: "Forfaits Hammam Solo",
-    services: [
-      {
-        name: "Hammam Forfait Solo 1",
-        price: "85 000 FCFA",
-        description: "Hammam + enveloppement + massage 1h",
-      },
-      {
-        name: "Hammam Forfait Solo 2",
-        price: "80 000 FCFA",
-        description: "Hammam + pédicure/manucure + soin du visage",
-      },
-      {
-        name: "Hammam Forfait Solo 3",
-        price: "70 000 FCFA",
-        description: "Gommage corps + massage 1h + enveloppement",
-      },
-      {
-        name: "Hammam Forfait Solo 4",
-        price: "35 000 FCFA",
-        description: "Massage 30 min + pédicure/manucure",
-      },
-      {
-        name: "Hammam Forfait Solo 5",
-        price: "130 000 FCFA",
-        description:
-          "Hammam + enveloppement + soin du visage + massage + pédicure/manucure",
-      },
-    ],
-  },
-  {
-    title: "Hammam Duo",
-    services: [
-      { name: "Hammam + enveloppement Duo", price: "110 000 FCFA" },
-      { name: "Hammam + massage 1h Duo", price: "120 000 FCFA" },
-      {
-        name: "Hammam + pédicure/manucure + massage 1h Duo",
-        price: "160 000 FCFA",
-      },
-      {
-        name: "Hammam + enveloppement + massage 1h Duo",
-        price: "170 000 FCFA",
-      },
-      { name: "Gommage corps + massage Duo", price: "100 000 FCFA" },
-      {
-        name: "Hammam + massage 1h + soin du visage + enveloppement Duo",
-        price: "230 000 FCFA",
-      },
-      {
-        name: "Gommage corps + massage 1h + enveloppement + soin du visage Duo",
-        price: "210 000 FCFA",
-      },
-    ],
-  },
-  {
-    title: "Soin intime",
-    services: [
-      { name: "Soin aisselles", price: "20 000 FCFA" },
-      { name: "Soin aisselles + épilation", price: "25 000 FCFA" },
-    ],
-  },
-];
-
-export const allAvailableServices: ServiceItem[] =
-  serviceGroups.flatMap((group) => group.services);
+const allAvailableServices = getAvailableServices();
 
 function formatAppointmentDate(value: string): string {
   if (!value) return "";
+
   const date = new Date(value);
+
   if (Number.isNaN(date.getTime())) return value;
 
   return new Intl.DateTimeFormat("fr-FR", {
@@ -185,21 +49,29 @@ function formatAppointmentDate(value: string): string {
 function buildWhatsAppMessage(params: {
   fullName: string;
   phone: string;
-  service: ServiceItem;
+  selected: SelectedService;
   appointment: string;
 }): string {
+  const { selected } = params;
+  const service = selected.service;
+
   const formattedDate = formatAppointmentDate(params.appointment);
-  const serviceDetails = params.service.description
-    ? `\n• Détails : ${params.service.description}`
-    : "";
 
   return [
     "Bonjour *Secret Beauty & Spa*, je souhaite effectuer une réservation :",
     "",
     `• *Nom complet :* ${params.fullName.trim()}`,
     `• *Téléphone :* ${params.phone.trim()}`,
-    `• *Soin souhaité :* ${params.service.name} (${params.service.price})${serviceDetails}`,
-    `• *Date et heure :* ${formattedDate}`,
+    "",
+    `• *Catégorie :* ${selected.category}`,
+    `• *Sous-catégorie :* ${selected.group}`,
+    `• *Prestation :* ${service.name}`,
+    `• *Prix :* ${service.price}`,
+    ...(service.description
+      ? [`• *Détails :* ${service.description}`]
+      : []),
+    "",
+    `• *Date et heure souhaitées :* ${formattedDate}`,
   ].join("\n");
 }
 
@@ -207,18 +79,49 @@ export default function ReservationPage() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [appointment, setAppointment] = useState("");
-  const [selectedService, setSelectedService] = useState("");
+
+  const [selectedServiceId, setSelectedServiceId] = useState("");
+
   const [isOpen, setIsOpen] = useState(false);
-  const [whatsappLinks, setWhatsappLinks] = useState<
-    { phoneDisplay: string; url: string }[]
-  >([]);
+
+  const [search, setSearch] = useState("");
+
+  const [selectionError, setSelectionError] = useState("");
+
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Retrouver automatiquement la prestation sélectionnée
   const selected = allAvailableServices.find(
-    (service) => service.name === selectedService
+    (item) => item.id === selectedServiceId
   );
 
+  // Recherche parmi toutes les prestations
+  const filteredCategories = serviceCategories
+    .map((category) => ({
+      ...category,
+      groups: category.groups
+        .map((group) => ({
+          ...group,
+          services: group.services.filter((service) => {
+            const searchText = search.toLowerCase().trim();
+
+            return (
+              !searchText ||
+              service.name.toLowerCase().includes(searchText) ||
+              service.price.toLowerCase().includes(searchText) ||
+              (service.description || "")
+                .toLowerCase()
+                .includes(searchText)
+            );
+          }),
+        }))
+        .filter((group) => group.services.length > 0),
+    }))
+    .filter((category) => category.groups.length > 0);
+
+  // Fermer le menu en cliquant à l'extérieur
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -228,38 +131,46 @@ export default function ReservationPage() {
         setIsOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
+  // Sélectionner une prestation
+  const handleSelectService = (id: string) => {
+    setSelectedServiceId(id);
+    setSelectionError("");
+    setIsOpen(false);
+    setSearch("");
+    setWhatsappUrl("");
+  };
+
+  // Envoyer la réservation sur WhatsApp
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!selected) return;
+
+    if (!selected) {
+      setSelectionError("Veuillez sélectionner une prestation.");
+      return;
+    }
 
     const message = buildWhatsAppMessage({
       fullName,
       phone,
-      service: selected,
+      selected,
       appointment,
     });
 
     const encodedText = encodeURIComponent(message);
-    const links = [
-      {
-        phoneDisplay: "+221 77 691 32 30",
-        url: `https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${encodedText}`,
-      },
-      {
-        phoneDisplay: "+221 78 634 63 77",
-        url: `https://wa.me/${WHATSAPP_NUMBERS[1]}?text=${encodedText}`,
-      },
-    ];
 
-    setWhatsappLinks(links);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
 
-    // Ouvre le premier numéro immédiatement ; les navigateurs bloquent souvent
-    // une seconde fenêtre pop-up automatique, d'où les deux boutons de secours ci-dessous.
-    window.open(links[0].url, "_blank", "noopener,noreferrer");
+    setWhatsappUrl(url);
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -268,10 +179,15 @@ export default function ReservationPage() {
 
       <div className="reservation-container">
         <div className="reservation-card">
-          <div className="brand-label">SECRET BEAUTY & SPA</div>
+
+          <div className="brand-label">
+            SECRET BEAUTY & SPA
+          </div>
 
           <div className="reservation-heading">
-            <span className="eyebrow">VOTRE MOMENT DE BIEN-ÊTRE</span>
+            <span className="eyebrow">
+              VOTRE MOMENT DE BIEN-ÊTRE
+            </span>
 
             <h1>Réservation de Soin</h1>
 
@@ -283,9 +199,17 @@ export default function ReservationPage() {
             </p>
           </div>
 
-          <form className="reservation-form" onSubmit={handleSubmit}>
+          <form
+            className="reservation-form"
+            onSubmit={handleSubmit}
+          >
+
+            {/* NOM COMPLET */}
             <div className="input-group">
-              <label htmlFor="fullname">Nom complet</label>
+              <label htmlFor="fullname">
+                Nom complet
+              </label>
+
               <input
                 id="fullname"
                 type="text"
@@ -296,8 +220,12 @@ export default function ReservationPage() {
               />
             </div>
 
+            {/* TÉLÉPHONE */}
             <div className="input-group">
-              <label htmlFor="phone">Numéro de téléphone</label>
+              <label htmlFor="phone">
+                Numéro de téléphone
+              </label>
+
               <input
                 id="phone"
                 type="tel"
@@ -308,23 +236,37 @@ export default function ReservationPage() {
               />
             </div>
 
-            <div className="input-group service-group" ref={dropdownRef}>
-              <label>Soin souhaité</label>
+            {/* SÉLECTION DES PRESTATIONS */}
+            <div
+              className="input-group service-group"
+              ref={dropdownRef}
+            >
+              <label>
+                Catégorie et soin souhaité
+              </label>
 
               <button
                 type="button"
-                className={`service-trigger ${isOpen ? "active" : ""}`}
+                className={`service-trigger ${
+                  isOpen ? "active" : ""
+                }`}
                 onClick={() => setIsOpen(!isOpen)}
                 aria-expanded={isOpen}
               >
-                <span className={selected ? "selected-text" : "placeholder"}>
+                <span
+                  className={
+                    selected ? "selected-text" : "placeholder"
+                  }
+                >
                   {selected
-                    ? `${selected.name} — ${selected.price}`
-                    : "Sélectionnez un soin..."}
+                    ? `${selected.service.name} — ${selected.service.price}`
+                    : "Sélectionnez une prestation..."}
                 </span>
 
                 <svg
-                  className={`chevron ${isOpen ? "rotated" : ""}`}
+                  className={`chevron ${
+                    isOpen ? "rotated" : ""
+                  }`}
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
@@ -338,68 +280,128 @@ export default function ReservationPage() {
 
               {isOpen && (
                 <div className="service-dropdown">
-                  {serviceGroups.map((group) => (
-                    <div className="service-category" key={group.title}>
-                      <div className="category-title">{group.title}</div>
 
-                      {group.services.map((service) => (
-                        <button
-                          type="button"
-                          key={`${group.title}-${service.name}`}
-                          className={`service-option ${
-                            selectedService === service.name ? "chosen" : ""
-                          }`}
-                          onClick={() => {
-                            setSelectedService(service.name);
-                            setIsOpen(false);
-                          }}
-                        >
-                          <span className="service-info">
-                            <span className="service-name">
-                              {service.name}
-                            </span>
+                  {/* RECHERCHE */}
+                  <div className="service-search">
+                    <input
+                      type="search"
+                      placeholder="Rechercher une prestation..."
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                  </div>
 
-                            {service.description && (
-                              <span className="service-description">
-                                {service.description}
-                              </span>
-                            )}
-                          </span>
+                  {/* CATÉGORIES */}
+                  {filteredCategories.length > 0 ? (
+                    filteredCategories.map((category) => (
+                      <div
+                        className="service-category"
+                        key={category.title}
+                      >
 
-                          <span className="service-price">{service.price}</span>
-                        </button>
-                      ))}
+                        <div className="category-title">
+                          {category.title}
+                        </div>
+
+                        {/* SOUS-CATÉGORIES */}
+                        {category.groups.map((group) => (
+                          <div
+                            className="service-subcategory"
+                            key={`${category.title}-${group.title}`}
+                          >
+
+                            <div className="subcategory-title">
+                              {group.title}
+                            </div>
+
+                            {/* PRESTATIONS */}
+                            {group.services.map((service) => {
+                              const id = `${category.title}::${group.title}::${service.name}`;
+
+                              return (
+                                <button
+                                  type="button"
+                                  key={id}
+                                  className={`service-option ${
+                                    selectedServiceId === id
+                                      ? "chosen"
+                                      : ""
+                                  }`}
+                                  onClick={() =>
+                                    handleSelectService(id)
+                                  }
+                                >
+                                  <span className="service-info">
+                                    <span className="service-name">
+                                      {service.name}
+                                    </span>
+
+                                    {service.description && (
+                                      <span className="service-description">
+                                        {service.description}
+                                      </span>
+                                    )}
+                                  </span>
+
+                                  <span className="service-price">
+                                    {service.price}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ))}
+                      </div>
+                    ))
+                  ) : (
+                    <div className="no-service">
+                      Aucune prestation trouvée.
                     </div>
-                  ))}
+                  )}
                 </div>
               )}
 
-              <input type="hidden" name="service" value={selectedService} />
+              {selectionError && (
+                <p className="selection-error">
+                  {selectionError}
+                </p>
+              )}
 
-              {!selectedService && (
-                <input
-                  type="text"
-                  className="validation-field"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  required
-                  value=""
-                  onChange={() => {}}
-                  onInvalid={(e) => {
-                    e.currentTarget.setCustomValidity(
-                      "Veuillez sélectionner un soin."
-                    );
-                  }}
-                  onInput={(e) => {
-                    e.currentTarget.setCustomValidity("");
-                  }}
-                  aria-label="Sélection du soin obligatoire"
-                />
+              {/* RÉCAPITULATIF */}
+              {selected && (
+                <div className="selected-service-summary">
+                  <div>
+                    <span className="summary-label">
+                      PRESTATION SÉLECTIONNÉE
+                    </span>
+
+                    <strong>
+                      {selected.service.name}
+                    </strong>
+
+                    <small>
+                      {selected.category} / {selected.group}
+                    </small>
+
+                    {selected.service.description && (
+                      <small>
+                        {selected.service.description}
+                      </small>
+                    )}
+                  </div>
+
+                  <span className="summary-price">
+                    {selected.service.price}
+                  </span>
+                </div>
               )}
             </div>
 
+            {/* DATE ET HEURE */}
             <div className="input-group">
-              <label htmlFor="appointment">Date et heure souhaitées</label>
+              <label htmlFor="appointment">
+                Date et heure souhaitées
+              </label>
 
               <input
                 id="appointment"
@@ -410,7 +412,11 @@ export default function ReservationPage() {
               />
             </div>
 
-            <button type="submit" className="submit-button">
+            {/* BOUTON WHATSAPP */}
+            <button
+              type="submit"
+              className="submit-button"
+            >
               <span>Envoyer sur WhatsApp</span>
 
               <svg
@@ -425,27 +431,25 @@ export default function ReservationPage() {
               </svg>
             </button>
 
-            {whatsappLinks.length > 0 && (
+            {/* LIEN DE SECOURS */}
+            {whatsappUrl && (
               <div className="whatsapp-actions">
                 <p>
-                  Cliquez sur chaque numéro pour ouvrir WhatsApp avec votre
-                  message prêt à envoyer :
+                  Si WhatsApp ne s'est pas ouvert automatiquement,
+                  cliquez sur le bouton ci-dessous.
                 </p>
-                <div className="whatsapp-buttons">
-                  {whatsappLinks.map((item) => (
-                    <a
-                      key={item.phoneDisplay}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="whatsapp-link-btn"
-                    >
-                      WhatsApp {item.phoneDisplay}
-                    </a>
-                  ))}
-                </div>
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whatsapp-link-btn"
+                >
+                  Ouvrir WhatsApp
+                </a>
               </div>
             )}
+
           </form>
 
           <div className="reservation-footer">
@@ -453,6 +457,7 @@ export default function ReservationPage() {
             <p>Votre beauté, notre passion.</p>
             <span>✦</span>
           </div>
+
         </div>
       </div>
 
@@ -553,7 +558,7 @@ export default function ReservationPage() {
           text-transform: uppercase;
         }
 
-        .input-group input:not(.validation-field) {
+        .input-group input:not(.service-search input) {
           width: 100%;
           min-width: 0;
           height: 50px;
@@ -635,7 +640,7 @@ export default function ReservationPage() {
           left: 0;
           right: 0;
           z-index: 50;
-          max-height: 340px;
+          max-height: 390px;
           overflow-y: auto;
           overscroll-behavior: contain;
           padding: 8px;
@@ -643,7 +648,6 @@ export default function ReservationPage() {
           border: 1px solid #EAE3DE;
           border-radius: 14px;
           box-shadow: 0 12px 35px rgba(80, 55, 42, 0.12);
-
           scrollbar-width: thin;
           scrollbar-color: #C9A58B #FAF7F5;
         }
@@ -662,23 +666,69 @@ export default function ReservationPage() {
           border-radius: 10px;
         }
 
+        /* RECHERCHE */
+
+        .service-search {
+          position: sticky;
+          top: -8px;
+          z-index: 10;
+          padding: 8px;
+          background: #FFFFFF;
+        }
+
+        .service-search input {
+          width: 100%;
+          height: 42px;
+          padding: 0 13px;
+          border-radius: 9px;
+          border: 1px solid #EAE3DE;
+          background: #FAF7F5;
+          color: #44352D;
+          font-size: 13px;
+          outline: none;
+        }
+
+        .service-search input:focus {
+          border-color: #C9A58B;
+          background: #FFFFFF;
+        }
+
+        /* CATÉGORIES */
+
         .service-category {
-          margin-bottom: 8px;
+          margin-bottom: 12px;
         }
 
         .category-title {
           position: sticky;
-          top: -8px;
-          z-index: 2;
-          padding: 12px 10px 9px;
-          background: #F5EEE9;
-          color: #805E49;
-          font-size: 10px;
+          top: 58px;
+          z-index: 5;
+          padding: 12px 10px;
+          background: #684838;
+          color: #FFFFFF;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 1px;
           text-transform: uppercase;
           border-radius: 7px;
         }
+
+        /* SOUS-CATÉGORIES */
+
+        .service-subcategory {
+          margin-top: 8px;
+        }
+
+        .subcategory-title {
+          padding: 10px 10px 7px;
+          color: #98745B;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+        }
+
+        /* PRESTATIONS */
 
         .service-option {
           width: 100%;
@@ -734,12 +784,63 @@ export default function ReservationPage() {
           white-space: nowrap;
         }
 
-        .validation-field {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          opacity: 0;
-          pointer-events: none;
+        .no-service {
+          padding: 25px 10px;
+          text-align: center;
+          color: #9B887C;
+          font-size: 13px;
+        }
+
+        .selection-error {
+          color: #C0392B;
+          font-size: 12px;
+          margin: 5px 0 0;
+        }
+
+        /* RÉCAPITULATIF */
+
+        .selected-service-summary {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 15px;
+          padding: 16px;
+          margin-top: 12px;
+          background: #F8F2ED;
+          border: 1px solid #EAE3DE;
+          border-radius: 12px;
+        }
+
+        .selected-service-summary > div {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          min-width: 0;
+        }
+
+        .summary-label {
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          color: #A9856C;
+        }
+
+        .selected-service-summary strong {
+          font-size: 13px;
+          color: #44352D;
+        }
+
+        .selected-service-summary small {
+          font-size: 11px;
+          line-height: 1.5;
+          color: #9B887C;
+        }
+
+        .summary-price {
+          flex-shrink: 0;
+          color: #684838;
+          font-size: 13px;
+          font-weight: 700;
         }
 
         /* BOUTON */
@@ -780,6 +881,8 @@ export default function ReservationPage() {
           transform: translateX(4px);
         }
 
+        /* WHATSAPP */
+
         .whatsapp-actions {
           padding: 16px;
           border-radius: 14px;
@@ -794,18 +897,11 @@ export default function ReservationPage() {
           color: #684838;
         }
 
-        .whatsapp-buttons {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          justify-content: center;
-        }
-
         .whatsapp-link-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          padding: 10px 16px;
+          padding: 11px 20px;
           border-radius: 20px;
           background: #25D366;
           color: #FFFFFF;
@@ -888,6 +984,14 @@ export default function ReservationPage() {
 
           .submit-button {
             font-size: 11px;
+          }
+
+          .selected-service-summary {
+            flex-direction: column;
+          }
+
+          .summary-price {
+            font-size: 14px;
           }
         }
 
