@@ -35,7 +35,7 @@ export const forfaitsIndividuelsGroups: ServiceGroup[] = [
       },
       {
         name: "Hammam + Enveloppement",
-        price: "60 000 FCFA",
+        price: "55 000 FCFA",
       },
       {
         name: "Hammam + Massage",
@@ -71,11 +71,11 @@ export const soinsIntimesGroups: ServiceGroup[] = [
       },
       {
         name: "Soin aisselles",
-        price: "25 000 FCFA",
+        price: "20 000 FCFA",
       },
       {
         name: "Soin aisselles + épilation",
-        price: "30 000 FCFA",
+        price: "25 000 FCFA",
       },
       {
         name: "Soin dos",
