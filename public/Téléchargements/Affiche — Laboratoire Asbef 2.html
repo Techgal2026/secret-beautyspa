@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratoire d'Anatomie et de Cytologie Pathologiques — Clinique Asbef</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#0B3A44;
+    --teal-700:#0F4C5C;
+    --teal-500:#1B7A8C;
+    --coral:#E4573D;
+    --paper:#F6F9F9;
+    --ink:#152A2F;
+    --line:#D8E4E4;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1B1E; --ink:#EAF2F2; --line:#1E3238;
+    }
+  }
+  :root[data-theme="dark"]{ --paper:#0E1B1E; --ink:#EAF2F2; --line:#1E3238; }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:900px;margin:0 auto;padding:0 0 40px;}
+  header{
+    background:linear-gradient(160deg,var(--teal-900),var(--teal-700));
+    color:#fff; padding:44px 32px 36px;
+    position:relative; overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute; right:-60px; top:-60px;
+    width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);
+  }
+  .eyebrow{
+    font-size:0.8rem; letter-spacing:0.02em; color:#BFE3E6;
+    margin:0 0 10px; font-weight:500;
+  }
+  h1{
+    font-family:'Fraunces',serif; font-weight:600;
+    font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.15; margin:0 0 14px;
+    max-width:22ch;
+  }
+  header p.lead{
+    max-width:52ch; margin:0; font-size:1.02rem; line-height:1.55; color:#DCEEEF;
+  }
+  .badge-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;
+  }
+  .badge{
+    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
+    color:#fff; padding:7px 14px; border-radius:999px; font-size:0.85rem;
+  }
+
+  main{padding:0 32px;}
+
+  section{padding:34px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+
+  h2{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.4rem;
+    margin:0 0 18px; color:var(--teal-700);
+  }
+  :root:not([data-theme="light"]) h2{color:#8FD3DE;}
+  @media (prefers-color-scheme:light){ h2{color:var(--teal-700);} }
+  :root[data-theme="dark"] h2{color:#8FD3DE;}
+
+  .exam-list{list-style:none; margin:0; padding:0; display:grid; gap:14px;}
+  .exam-list li{
+    display:grid; grid-template-columns:28px 1fr; gap:12px;
+    padding:14px 16px; background:rgba(27,122,140,0.06);
+    border-radius:10px; border:1px solid var(--line);
+  }
+  .exam-list .dot{
+    width:10px;height:10px;border-radius:50%;background:var(--teal-500);
+    margin-top:7px;
+  }
+  .exam-list strong{display:block; margin-bottom:2px;}
+  .exam-list span.detail{font-size:0.94rem; opacity:0.85; line-height:1.4;}
+
+  .commit-row{
+    display:flex; flex-wrap:wrap; gap:12px 26px;
+  }
+  .commit-row div{
+    flex:1 1 130px; text-align:left; padding:14px 0 0;
+    border-top:2px solid var(--teal-500);
+  }
+  .commit-row strong{display:block; font-size:1.02rem; margin-bottom:4px;}
+  .commit-row span{font-size:0.88rem; opacity:0.75;}
+
+  .highlight{
+    background:linear-gradient(135deg,var(--coral),#c8422c);
+    color:#fff; border-radius:16px; padding:26px 24px;
+    display:grid; gap:18px; grid-template-columns:1fr; 
+  }
+  @media(min-width:560px){ .highlight{grid-template-columns:1fr 1fr;} }
+  .highlight .item h3{margin:0 0 6px; font-family:'Fraunces',serif; font-size:1.15rem;}
+  .highlight .item p{margin:0; font-size:0.92rem; line-height:1.5; color:#FFE8E3;}
+
+  .contact{
+    display:grid; gap:10px; font-size:0.98rem;
+  }
+  .contact a{color:inherit; text-decoration:none;}
+  .contact .row{display:flex; gap:10px; align-items:flex-start;}
+  .contact .icon{
+    width:20px;height:20px;flex:none;margin-top:2px;
+    border-radius:5px; background:var(--teal-500); position:relative;
+  }
+
+  footer{
+    padding:22px 32px 6px; text-align:center; font-size:0.85rem; opacity:0.65;
+  }
+
+  @media (max-width:520px){
+    header{padding:34px 20px 28px;}
+    main, footer{padding-left:20px; padding-right:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <p class="eyebrow">Clinique Asbef — Front de Terre, Dakar</p>
+    <h1>Laboratoire d'Anatomie et de Cytologie Pathologiques</h1>
+    <p class="lead">Un partenaire de confiance pour le dépistage et le diagnostic, au service des patients, des cliniciens et des entreprises.</p>
+    <div class="badge-row">
+      <span class="badge">Résultats en moins d'une semaine</span>
+      <span class="badge">Équipe mobile à domicile</span>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Nos examens</h2>
+      <ul class="exam-list">
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Frottis cervico-utérin</strong>
+            <span class="detail">Dépistage des lésions du col de l'utérus.</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Cytoponction mammaire et thyroïdienne</strong>
+            <span class="detail">Analyse cytologique ciblée pour un diagnostic précoce.</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Biopsies mammaires, prostatiques et autres examens histologiques</strong>
+            <span class="detail">Analyse tissulaire approfondie par nos anatomopathologistes.</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Campagnes de dépistage organisées</strong>
+            <span class="detail">Accompagnement des entreprises dans la mise en place de programmes de dépistage.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Un service pensé pour la réactivité</h2>
+      <div class="highlight">
+        <div class="item">
+          <h3>Résultats sous 7 jours</h3>
+          <p>Nos délais de rendu des résultats sont inférieurs à une semaine, pour une prise en charge rapide des patients.</p>
+        </div>
+        <div class="item">
+          <h3>Équipe mobile d'intervention</h3>
+          <p>Une équipe dédiée peut se déplacer à domicile ou en entreprise pour réaliser les prélèvements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Notre engagement</h2>
+      <div class="commit-row">
+        <div><strong>Expertise</strong><span>Des spécialistes qualifiés en anatomie et cytologie pathologiques.</span></div>
+        <div><strong>Rigueur</strong><span>Des protocoles stricts à chaque étape de l'analyse.</span></div>
+        <div><strong>Confidentialité</strong><span>Le respect absolu du secret médical.</span></div>
+        <div><strong>Qualité</strong><span>Un contrôle continu de la fiabilité des résultats.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nous contacter</h2>
+      <div class="contact">
+        <div class="row"><span class="icon"></span><span>Front de Terre, Dakar</span></div>
+        <div class="row"><span class="icon"></span><a href="tel:+221781229292">+221 78 122 92 92</a></div>
+        <div class="row"><span class="icon"></span><a href="tel:+221772402784">+221 77 240 27 84</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Pour toute information ou pour organiser une campagne de dépistage, contactez-nous.</footer>
+</div>
+</body>
+</html>

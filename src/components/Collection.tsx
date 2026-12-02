@@ -29,7 +29,7 @@ function getServiceImage(categoryTitle: string): string {
   }
 
   if (category.includes("massage") || category.includes("relax")) {
-    return "/massage.jpeg";
+    return "/massages.jpeg";
   }
 
   if (
@@ -37,7 +37,7 @@ function getServiceImage(categoryTitle: string): string {
     category.includes("laser") ||
     category.includes("cire")
   ) {
-    return "/laser.jpeg";
+    return "/laserr.jpeg";
   }
 
   if (
@@ -45,19 +45,19 @@ function getServiceImage(categoryTitle: string): string {
     category.includes("cil") 
  
   ) {
-    return "/cils.jpeg";
+    return "/cilss.jpeg";
   }
 
   if (
     category.includes("maquillage")
   ) {
-    return "/maquillage.jpeg";
+    return "/s77.jpeg";
   }
 
    if (
     category.includes("onglerie") 
   ) {
-    return "/ongle.jpeg";
+    return "/ongles.jpeg";
   }
 
 
@@ -80,16 +80,16 @@ function getServiceImage(categoryTitle: string): string {
     category.includes("soin") 
    
   ) {
-    return "/soini.jpeg";
+    return "/soinii.jpeg";
   }
 
   if (
      category.includes("blanchissement")
   ) {
-    return "/blanchissement.jpeg";
+    return "/blanchissements.jpeg";
   }
 
-  return "/s7.jpeg"; // Image par défaut si aucune catégorie ne correspond
+  return "/forfait.jpeg"; // Image par défaut si aucune catégorie ne correspond
 }
 
 
