@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -10,6 +9,9 @@ import {
   serviceCategories,
   type Service,
 } from "../data/services";
+
+const PAYMENT_PHONE_DISPLAY = "+221 78 634 63 77";
+const DEPOSIT_AMOUNT = "5 000 FCFA";
 
 type SelectedService = {
   id: string;
@@ -72,6 +74,7 @@ function buildWhatsAppMessage(params: {
       : []),
     "",
     `• *Date et heure souhaitées :* ${formattedDate}`,
+    `• *Acompte requis :* ${DEPOSIT_AMOUNT} (Wave ou Orange Money) sur le ${PAYMENT_PHONE_DISPLAY}`,
   ].join("\n");
 }
 
@@ -89,6 +92,8 @@ export default function ReservationPage() {
   const [selectionError, setSelectionError] = useState("");
 
   const [whatsappUrl, setWhatsappUrl] = useState("");
+
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -146,6 +151,18 @@ export default function ReservationPage() {
     setIsOpen(false);
     setSearch("");
     setWhatsappUrl("");
+    setCopiedPhone(false);
+  };
+
+  // Copier le numéro Wave / Orange Money
+  const handleCopyPhoneNumber = async () => {
+    try {
+      await navigator.clipboard.writeText(PAYMENT_PHONE_DISPLAY);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2500);
+    } catch {
+      setCopiedPhone(false);
+    }
   };
 
   // Envoyer la réservation sur WhatsApp
@@ -197,6 +214,36 @@ export default function ReservationPage() {
               Planifiez votre moment de détente et de bien-être chez Secret
               Beauty & Spa. Votre demande sera transmise via WhatsApp.
             </p>
+          </div>
+
+          {/* BLOC D'ACOMPTE AFFICHÉ DÈS L'OUVERTURE DE LA PAGE */}
+          <div className="deposit-notice">
+            <div className="deposit-badges">
+              <span className="deposit-tag">ACOMPTE OBLIGATOIRE</span>
+              <span className="method-pill wave-pill">Wave</span>
+              <span className="method-pill om-pill">Orange Money</span>
+            </div>
+
+            <p className="deposit-message">
+              Pour que votre réservation soit retenue, vous devez verser un
+              acompte de <strong>{DEPOSIT_AMOUNT}</strong> sur le numéro
+              affiché ci-dessous via <strong>Wave</strong> ou{" "}
+              <strong>Orange Money</strong>.
+            </p>
+
+            <div className="payment-number-row">
+              <strong className="payment-number">
+                {PAYMENT_PHONE_DISPLAY}
+              </strong>
+
+              <button
+                type="button"
+                onClick={handleCopyPhoneNumber}
+                className="copy-number-btn"
+              >
+                {copiedPhone ? "Numéro copié ✓" : "Copier le numéro"}
+              </button>
+            </div>
           </div>
 
           <form
@@ -388,6 +435,12 @@ export default function ReservationPage() {
                         {selected.service.description}
                       </small>
                     )}
+
+                    <small className="summary-deposit">
+                      Acompte à verser pour retenir le créneau :{" "}
+                      <strong>{DEPOSIT_AMOUNT}</strong> sur{" "}
+                      <strong>{PAYMENT_PHONE_DISPLAY}</strong> (Wave / Orange Money)
+                    </small>
                   </div>
 
                   <span className="summary-price">
@@ -431,11 +484,11 @@ export default function ReservationPage() {
               </svg>
             </button>
 
-            {/* LIEN DE SECOURS */}
+            {/* LIEN DE SECOURS WHATSAPP */}
             {whatsappUrl && (
               <div className="whatsapp-actions">
                 <p>
-                  Si WhatsApp ne s'est pas ouvert automatiquement,
+                  Si WhatsApp ne s&apos;est pas ouvert automatiquement,
                   cliquez sur le bouton ci-dessous.
                 </p>
 
@@ -501,7 +554,7 @@ export default function ReservationPage() {
 
         .reservation-heading {
           text-align: center;
-          margin-bottom: 38px;
+          margin-bottom: 28px;
         }
 
         .eyebrow {
@@ -526,7 +579,7 @@ export default function ReservationPage() {
         .heading-line {
           width: 45px;
           height: 2px;
-          background: #C9A58B;
+          background: #ead5ca;
           margin: 0 auto 16px;
         }
 
@@ -535,6 +588,97 @@ export default function ReservationPage() {
           font-size: 13px;
           line-height: 1.7;
           margin: 0;
+        }
+
+        /* BLOC ACOMPTE WAVE / ORANGE MONEY */
+
+        .deposit-notice {
+          margin-bottom: 28px;
+          padding: 18px 20px;
+          border-radius: 16px;
+          background: #FAF7F5;
+          border: 1px solid #ead5ca;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .deposit-badges {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .deposit-tag {
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: #ead5ca;
+          color: #2A2421;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+        }
+
+        .method-pill {
+          padding: 4px 10px;
+          border-radius: 999px;
+          font-size: 11px;
+          font-weight: 700;
+        }
+
+        .wave-pill {
+          background: #E4F7FF;
+          color: #0B4F6C;
+          border: 1px solid #BAE8FC;
+        }
+
+        .om-pill {
+          background: #FFF1E6;
+          color: #9C4200;
+          border: 1px solid #FFD8B8;
+        }
+
+        .deposit-message {
+          margin: 0;
+          font-size: 13px;
+          line-height: 1.6;
+          color: #2A2421;
+        }
+
+        .payment-number-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          padding: 12px 14px;
+          border-radius: 12px;
+          background: #FFFFFF;
+          border: 1px solid #ead5ca;
+        }
+
+        .payment-number {
+          font-size: 16px;
+          color: #2A2421;
+          letter-spacing: 0.5px;
+        }
+
+        .copy-number-btn {
+          padding: 9px 16px;
+          border-radius: 999px;
+          border: none;
+          background: #ead5ca;
+          color: #2A2421;
+          font-size: 12px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .copy-number-btn:hover {
+          background: #dfc3b4;
         }
 
         .reservation-form {
@@ -571,7 +715,7 @@ export default function ReservationPage() {
           font-family: inherit;
           outline: none;
           transition: all 0.25s ease;
-          accent-color: #98745B;
+          accent-color: #ead5ca;
         }
 
         .input-group input::placeholder {
@@ -579,9 +723,9 @@ export default function ReservationPage() {
         }
 
         .input-group input:focus {
-          border-color: #C9A58B;
+          border-color: #ead5ca;
           background: #FFFFFF;
-          box-shadow: 0 0 0 3px rgba(201, 165, 139, 0.13);
+          box-shadow: 0 0 0 3px rgba(234, 213, 202, 0.35);
         }
 
         /* MENU PERSONNALISÉ */
@@ -611,7 +755,7 @@ export default function ReservationPage() {
 
         .service-trigger:hover,
         .service-trigger.active {
-          border-color: #C9A58B;
+          border-color: #ead5ca;
           background: #FFFFFF;
         }
 
@@ -620,7 +764,7 @@ export default function ReservationPage() {
         }
 
         .selected-text {
-          color: #684838;
+          color: #2A2421;
           font-weight: 500;
         }
 
@@ -649,7 +793,7 @@ export default function ReservationPage() {
           border-radius: 14px;
           box-shadow: 0 12px 35px rgba(80, 55, 42, 0.12);
           scrollbar-width: thin;
-          scrollbar-color: #C9A58B #FAF7F5;
+          scrollbar-color: #ead5ca #FAF7F5;
         }
 
         .service-dropdown::-webkit-scrollbar {
@@ -662,7 +806,7 @@ export default function ReservationPage() {
         }
 
         .service-dropdown::-webkit-scrollbar-thumb {
-          background: #C9A58B;
+          background: #ead5ca;
           border-radius: 10px;
         }
 
@@ -689,7 +833,7 @@ export default function ReservationPage() {
         }
 
         .service-search input:focus {
-          border-color: #C9A58B;
+          border-color: #ead5ca;
           background: #FFFFFF;
         }
 
@@ -704,8 +848,8 @@ export default function ReservationPage() {
           top: 58px;
           z-index: 5;
           padding: 12px 10px;
-          background: #684838;
-          color: #FFFFFF;
+          background: #ead5ca;
+          color: #2A2421;
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 1px;
@@ -807,7 +951,7 @@ export default function ReservationPage() {
           padding: 16px;
           margin-top: 12px;
           background: #F8F2ED;
-          border: 1px solid #EAE3DE;
+          border: 1px solid #ead5ca;
           border-radius: 12px;
         }
 
@@ -836,9 +980,14 @@ export default function ReservationPage() {
           color: #9B887C;
         }
 
+        .summary-deposit {
+          color: #2A2421 !important;
+          margin-top: 2px;
+        }
+
         .summary-price {
           flex-shrink: 0;
-          color: #684838;
+          color: #2A2421;
           font-size: 13px;
           font-weight: 700;
         }
@@ -856,11 +1005,11 @@ export default function ReservationPage() {
           padding: 14px 20px;
           border: none;
           border-radius: 30px;
-          background: #684838;
-          color: #FFFFFF;
+          background: #ead5ca;
+          color: #2A2421;
           font-family: inherit;
           font-size: 12px;
-          font-weight: 600;
+          font-weight: 700;
           letter-spacing: 1px;
           text-transform: uppercase;
           cursor: pointer;
@@ -868,9 +1017,9 @@ export default function ReservationPage() {
         }
 
         .submit-button:hover {
-          background: #513729;
+          background: #dfc3b4;
           transform: translateY(-2px);
-          box-shadow: 0 7px 18px rgba(104, 72, 56, 0.18);
+          box-shadow: 0 7px 18px rgba(234, 213, 202, 0.45);
         }
 
         .submit-button svg {
@@ -894,7 +1043,7 @@ export default function ReservationPage() {
         .whatsapp-actions p {
           margin: 0 0 12px;
           font-size: 12px;
-          color: #684838;
+          color: #2A2421;
         }
 
         .whatsapp-link-btn {
@@ -951,7 +1100,7 @@ export default function ReservationPage() {
           }
 
           .reservation-heading {
-            margin-bottom: 28px;
+            margin-bottom: 24px;
           }
 
           .reservation-heading h1 {

@@ -18,7 +18,6 @@ interface ServiceCard {
 }
 
 function getServiceImage(categoryTitle: string): string {
-  // Normalise la chaîne (minuscules + suppression des accents) pour éviter les oublis
   const category = categoryTitle
     .toLowerCase()
     .normalize("NFD")
@@ -32,64 +31,43 @@ function getServiceImage(categoryTitle: string): string {
     return "/massages.jpeg";
   }
 
-  if (
-    category.includes("epilation") ||
-    category.includes("laser") ||
-    category.includes("cire")
-  ) {
+  if (category.includes("laser")) {
     return "/laserr.jpeg";
   }
 
-  if (
-    category.includes("regard") ||
-    category.includes("cil") 
- 
-  ) {
+  if (category.includes("cire") || category.includes("cyre")) {
+    return "/cyree.jpeg";
+  }
+
+  if (category.includes("cil") || category.includes("regard")) {
     return "/cilss.jpeg";
   }
 
-  if (
-    category.includes("maquillage")
-  ) {
+  if (category.includes("maquillage") || category.includes("tattouage")) {
     return "/s77.jpeg";
   }
 
-   if (
-    category.includes("onglerie") 
-  ) {
+  if (category.includes("onglerie") || category.includes("ongle")) {
     return "/ongles.jpeg";
   }
 
-
-  if (
-    category.includes("manucure") ||
-    category.includes("pedicure")
-  ) {
+  if (category.includes("manicure") || category.includes("pedicure")) {
     return "/pedimani.jpeg";
   }
 
-  if (
-    category.includes("visage") 
-   
-  ) {
+  if (category.includes("visage")) {
     return "/soin.jpeg";
   }
 
-  if (
-    
-    category.includes("soin") 
-   
-  ) {
-    return "/soinii.jpeg";
-  }
-
-  if (
-     category.includes("blanchissement")
-  ) {
+  if (category.includes("blanchissement")) {
     return "/blanchissements.jpeg";
   }
 
-  return "/forfait.jpeg"; // Image par défaut si aucune catégorie ne correspond
+  if (category.includes("soin")) {
+    return "/soinii.jpeg";
+  }
+
+  return "/forfait.jpeg";
 }
 
 

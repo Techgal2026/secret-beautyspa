@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -22,37 +21,49 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="spa-footer" id="footer">
-      <div className="footer-inner">
+    <footer
+      id="footer"
+      className="relative isolate w-full overflow-hidden bg-[#ead5ca] px-[23px] font-[Arial,Helvetica,sans-serif] text-black sm:px-[6%] [&_*]:motion-reduce:!animate-none [&_*]:motion-reduce:!transition-none"
+    >
+      {/* Cercle décoratif (remplace le ::before) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[250px] -top-[300px] -z-10 h-[500px] w-[500px] rounded-full border border-[#c7a47f]/25 shadow-[0_0_0_35px_rgba(199,164,127,0.05),0_0_0_70px_rgba(199,164,127,0.03)]"
+      />
 
-        {/* BRAND ET INFORMATIONS */}
-        <div className="footer-main">
-
-          <div className="footer-brand">
-            <a href="/" className="footer-logo">
-              <img src="/logoss.jpeg" alt="Secret Beauty & Spa" />
+      <div className="mx-auto max-w-[1320px]">
+        {/* MAIN */}
+        <div className="grid grid-cols-1 gap-[43px] pb-[45px] pt-[55px] sm:grid-cols-2 sm:gap-x-[45px] sm:gap-y-[55px] sm:pb-[65px] sm:pt-[78px] min-[951px]:grid-cols-[1.3fr_0.7fr_1.1fr] min-[951px]:gap-[85px]">
+          
+          {/* BRAND ET INFORMATIONS */}
+          <div className="min-w-0 max-w-full sm:max-w-[390px]">
+            <a href="/" className="inline-flex items-center">
+              <img
+                src="/logoss.jpeg"
+                alt="Secret Beauty & Spa"
+                className="h-[75px] w-auto max-w-[190px] object-contain brightness-[1.08]"
+              />
             </a>
 
-            <div className="brand-name">
-              SECRET BEAUTY <span>&</span> SPA
+            <div className="mt-[20px] font-[var(--font-playfair),Georgia,serif] text-[16px] font-medium tracking-[3px] text-black">
+              SECRET BEAUTY <span className="italic text-[#bd806f]">&</span> SPA
             </div>
 
-            <div className="brand-line" />
+            <div className="my-[19px] h-[2px] w-[42px] bg-[#bd806f]" />
 
-            <p>
-              Un univers dédié à votre beauté, votre
-              bien-être et votre épanouissement.
-              Prenez le temps de vous retrouver
-              dans un cadre pensé pour votre détente.
+            <p className="m-0 max-w-full text-[12px] leading-[2] text-black sm:max-w-[340px]">
+              Un univers dédié à votre beauté, votre bien-être et votre
+              épanouissement. Prenez le temps de vous retrouver dans un cadre
+              pensé pour votre détente.
             </p>
 
             <a
               href="https://www.instagram.com/secret_beauty__spa_?srtk=MWcwNzZwMG9sdzVocg=="
               target="_blank"
               rel="noopener noreferrer"
-              className="instagram-link"
+              className="mt-[26px] inline-flex items-center gap-[11px] text-[11px] text-black no-underline transition-all duration-300 ease-in-out hover:translate-x-[4px] hover:text-[#bd806f]"
             >
-              <svg viewBox="0 0 24 24" fill="none">
+              <svg viewBox="0 0 24 24" fill="none" className="h-[19px] w-[19px]">
                 <rect
                   x="2"
                   y="2"
@@ -76,30 +87,43 @@ const Footer: React.FC = () => {
           </div>
 
           {/* NAVIGATION */}
-          <div className="footer-column">
-            <h3>Explorer</h3>
-            <span className="column-line" />
+          <div className="min-w-0 pt-0 sm:pt-[12px]">
+            <h3 className="m-0 font-[var(--font-playfair),Georgia,serif] text-[22px] font-normal text-black sm:text-[23px]">
+              Explorer
+            </h3>
+            <span className="mb-[28px] mt-[20px] block h-[2px] w-[35px] bg-[#bd806f]" />
 
-            <nav>
+            <nav className="flex flex-col items-start gap-[19px]">
               {navigation.map((item) => (
-                <a key={item.name} href={item.href}>
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="group flex w-full max-w-full items-center justify-between text-[12px] text-black no-underline transition-all duration-200 ease-in-out hover:pl-[5px] hover:text-[#bd806f] sm:max-w-[190px]"
+                >
                   {item.name}
-                  <span>↗</span>
+                  <span className="-translate-x-[5px] translate-y-[5px] text-[#bd806f] opacity-0 transition-all duration-200 ease-in-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100">
+                    ↗
+                  </span>
                 </a>
               ))}
             </nav>
           </div>
 
           {/* CONTACT */}
-          <div className="footer-column">
-            <h3>Nos coordonnées</h3>
-            <span className="column-line" />
+          <div className="min-w-0 pt-0 sm:col-span-full sm:pt-[12px] min-[951px]:col-span-1">
+            <h3 className="m-0 font-[var(--font-playfair),Georgia,serif] text-[22px] font-normal text-black sm:text-[23px]">
+              Nos coordonnées
+            </h3>
+            <span className="mb-[28px] mt-[20px] block h-[2px] w-[35px] bg-[#bd806f]" />
 
-            <div className="contact-list">
-
-              <a href="tel:+221786346377" className="contact-item">
-                <span className="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none">
+            <div className="flex flex-col gap-[23px]">
+              {/* WhatsApp / Téléphone */}
+              <a
+                href="tel:+221786346377"
+                className="group flex min-w-0 items-center gap-[15px] text-black no-underline transition-all duration-300 ease-in-out"
+              >
+                <span className="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full border border-black/15 bg-[#bd806f] text-white transition-all duration-300 ease-in-out group-hover:border-black group-hover:bg-black group-hover:text-[#ead5ca]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]">
                     <path
                       d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a15 15 0 0 1-8-8l3-2-2-5Z"
                       stroke="currentColor"
@@ -109,15 +133,23 @@ const Footer: React.FC = () => {
                     />
                   </svg>
                 </span>
-                <span>
-                  <small>WhatsApp / Téléphone</small>
-                  <strong>+221 78 634 63 77</strong>
+                <span className="min-w-0">
+                  <small className="mb-[6px] block text-[10px] text-black">
+                    WhatsApp / Téléphone
+                  </small>
+                  <strong className="block break-words text-[12px] font-normal leading-[1.7] text-black">
+                    +221 78 634 63 77
+                  </strong>
                 </span>
               </a>
 
-              <a href="tel:+221338210404" className="contact-item">
-                <span className="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none">
+              {/* Téléphone fixe */}
+              <a
+                href="tel:+221338210404"
+                className="group flex min-w-0 items-center gap-[15px] text-black no-underline transition-all duration-300 ease-in-out"
+              >
+                <span className="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full border border-black/15 bg-[#bd806f] text-white transition-all duration-300 ease-in-out group-hover:border-black group-hover:bg-black group-hover:text-[#ead5ca]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]">
                     <path
                       d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a15 15 0 0 1-8-8l3-2-2-5Z"
                       stroke="currentColor"
@@ -127,18 +159,23 @@ const Footer: React.FC = () => {
                     />
                   </svg>
                 </span>
-                <span>
-                  <small>Téléphone fixe</small>
-                  <strong>+221 33 821 04 04</strong>
+                <span className="min-w-0">
+                  <small className="mb-[6px] block text-[10px] text-black">
+                    Téléphone fixe
+                  </small>
+                  <strong className="block break-words text-[12px] font-normal leading-[1.7] text-black">
+                    +221 33 821 04 04
+                  </strong>
                 </span>
               </a>
 
+              {/* Email */}
               <a
                 href="mailto:secretbeautyspa136@gmail.com"
-                className="contact-item"
+                className="group flex min-w-0 items-center gap-[15px] text-black no-underline transition-all duration-300 ease-in-out"
               >
-                <span className="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none">
+                <span className="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full border border-black/15 bg-[#bd806f] text-white transition-all duration-300 ease-in-out group-hover:border-black group-hover:bg-black group-hover:text-[#ead5ca]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]">
                     <rect
                       x="3"
                       y="5"
@@ -156,9 +193,13 @@ const Footer: React.FC = () => {
                     />
                   </svg>
                 </span>
-                <span>
-                  <small>Adresse e-mail</small>
-                  <strong>secretbeautyspa136@gmail.com</strong>
+                <span className="min-w-0">
+                  <small className="mb-[6px] block text-[10px] text-black">
+                    Adresse e-mail
+                  </small>
+                  <strong className="block [overflow-wrap:anywhere] text-[12px] font-normal leading-[1.7] text-black">
+                    secretbeautyspa136@gmail.com
+                  </strong>
                 </span>
               </a>
             </div>
@@ -167,433 +208,43 @@ const Footer: React.FC = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-availability"
+              className="mt-[25px] inline-flex items-center gap-[10px] text-[10px] text-black no-underline transition-colors duration-300 ease-in-out hover:text-[#bd806f]"
             >
-              <span />
+              <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#91a879] shadow-[0_0_0_4px_rgba(145,168,121,0.2)]" />
               Nous contacter pour une réservation
             </a>
           </div>
         </div>
 
         {/* SIGNATURE */}
-        <div className="footer-signature">
-          <span>BEAUTÉ · SÉRÉNITÉ · ÉLÉGANCE</span>
+        <div className="border-y border-black/15 py-[23px] text-center">
+          <span className="font-[var(--font-playfair),Georgia,serif] text-[9px] tracking-[3px] text-[#bd806f] sm:text-[11px] sm:tracking-[5px]">
+            BEAUTÉ · SÉRÉNITÉ · ÉLÉGANCE
+          </span>
         </div>
 
         {/* COPYRIGHT */}
-        <div className="footer-bottom">
-          <p>
-            © {year} <strong>Secret Beauty & Spa</strong>.
+        <div className="flex flex-col items-start justify-between gap-[17px] py-[24px] text-[10px] text-black sm:flex-row sm:flex-wrap sm:items-center sm:gap-[18px] sm:py-[25px]">
+          <p className="m-0 leading-[1.8]">
+            © {year} <strong className="font-medium text-black">Secret Beauty & Spa</strong>.
             Tous droits réservés.
           </p>
 
-          <a href="/politique-confidentialite">
+          <a
+            href="/politique-confidentialite"
+            className="text-black no-underline transition-colors duration-200 hover:text-[#bd806f]"
+          >
             Politique de confidentialité
           </a>
 
-          <a href="#top" className="back-top">
+          <a
+            href="#top"
+            className="whitespace-nowrap text-black no-underline transition-colors duration-200 hover:text-[#bd806f]"
+          >
             Retour en haut ↑
           </a>
         </div>
       </div>
-
-      <style jsx>{`
-
-.spa-footer {
-  --bg: #d19281;
-  --surface: #bd806f;
-  --champagne: #ffffff;
-  --text: #000000;
-  --muted: #000000;
-  --border: rgba(0, 0, 0, 0.12);
-
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-  padding: 0 6%;
-  font-family: Arial, Helvetica, sans-serif;
-  isolation: isolate;
-}
-
-.spa-footer::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  right: -250px;
-  top: -300px;
-  border: 1px solid rgba(199, 164, 127, 0.12);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 35px rgba(199, 164, 127, 0.025),
-    0 0 0 70px rgba(199, 164, 127, 0.02);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.footer-inner {
-  max-width: 1320px;
-  margin: auto;
-}
-
-/* MAIN */
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr 1.1fr;
-  gap: 85px;
-  padding: 78px 0 65px;
-}
-
-/* BRAND */
-
-.footer-brand {
-  max-width: 390px;
-  min-width: 0;
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-}
-
-.footer-logo img {
-  width: auto;
-  max-width: 190px;
-  height: 75px;
-  object-fit: contain;
-  filter: brightness(1.08);
-}
-
-.brand-name {
-  margin-top: 20px;
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  color: #000000;
-}
-
-.brand-name span {
-  color: #ffffff;
-  font-style: italic;
-}
-
-.brand-line {
-  width: 42px;
-  height: 2px;
-  margin: 19px 0;
-  background: #ffffff;
-}
-
-.footer-brand p {
-  max-width: 340px;
-  margin: 0;
-  color: #000000;
-  font-size: 12px;
-  line-height: 2;
-}
-
-/* INSTAGRAM */
-
-.instagram-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 26px;
-  color: #000000;
-  font-size: 11px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.instagram-link svg {
-  width: 19px;
-  height: 19px;
-}
-
-.instagram-link:hover {
-  color: #ffffff;
-  transform: translateX(4px);
-}
-
-/* COLUMNS */
-
-.footer-column {
-  min-width: 0;
-  padding-top: 12px;
-}
-
-.footer-column h3 {
-  margin: 0;
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 23px;
-  font-weight: 400;
-  color: #000000;
-}
-
-.column-line {
-  display: block;
-  width: 35px;
-  height: 2px;
-  margin: 20px 0 28px;
-  background: #ffffff;
-}
-
-.footer-column nav {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 19px;
-}
-
-.footer-column nav a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 190px;
-  color: #000000;
-  font-size: 12px;
-  text-decoration: none;
-  transition: 0.25s ease;
-}
-
-.footer-column nav a span {
-  color: #ffffff;
-  opacity: 0;
-  transform: translate(-5px, 5px);
-  transition: 0.25s ease;
-}
-
-.footer-column nav a:hover {
-  color: #ffffff;
-  padding-left: 5px;
-}
-
-.footer-column nav a:hover span {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-/* CONTACT */
-
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 23px;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #000000;
-  text-decoration: none;
-  min-width: 0;
-  transition: 0.3s ease;
-}
-
-.contact-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: #ffffff;
-  background: var(--surface);
-  transition: 0.3s ease;
-}
-
-.contact-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.contact-item:hover .contact-icon {
-  background: #ffffff;
-  color: var(--bg);
-  border-color: #ffffff;
-}
-
-.contact-item > span:last-child {
-  min-width: 0;
-}
-
-.contact-item small {
-  display: block;
-  margin-bottom: 6px;
-  color: #000000;
-  font-size: 10px;
-}
-
-.contact-item strong {
-  display: block;
-  color: #000000;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.contact-availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 25px;
-  color: #000000;
-  font-size: 10px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.contact-availability:hover {
-  color: #ffffff;
-}
-
-.contact-availability span {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #91a879;
-  box-shadow: 0 0 0 4px rgba(145, 168, 121, 0.1);
-}
-
-/* SIGNATURE */
-
-.footer-signature {
-  padding: 23px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-}
-
-.footer-signature span {
-  color: #ffffff;
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 5px;
-}
-
-/* BOTTOM */
-
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 25px 0;
-  color: #000000;
-  font-size: 10px;
-}
-
-.footer-bottom p {
-  margin: 0;
-  line-height: 1.8;
-}
-
-.footer-bottom strong {
-  color: #000000;
-  font-weight: 500;
-}
-
-.footer-bottom a {
-  color: #000000;
-  text-decoration: none;
-  transition: 0.25s ease;
-}
-
-.footer-bottom a:hover {
-  color: #ffffff;
-}
-
-.back-top {
-  white-space: nowrap;
-}
-
-/* TABLET */
-
-@media (max-width: 950px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 55px 45px;
-  }
-
-  .footer-column:last-child {
-    grid-column: 1 / -1;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .spa-footer {
-    padding: 0 23px;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 43px;
-    padding: 55px 0 45px;
-  }
-
-  .footer-brand {
-    max-width: 100%;
-  }
-
-  .footer-brand p {
-    max-width: 100%;
-  }
-
-  .footer-column {
-    padding-top: 0;
-  }
-
-  .footer-column:last-child {
-    grid-column: auto;
-  }
-
-  .footer-column h3 {
-    font-size: 22px;
-  }
-
-  .footer-column nav a {
-    max-width: 100%;
-  }
-
-  .footer-signature span {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 17px;
-    padding: 24px 0;
-  }
-}
-
-/* ACCESSIBILITÉ */
-
-@media (prefers-reduced-motion: reduce) {
-  .spa-footer *,
-  .spa-footer *::before,
-  .spa-footer *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-      
-      `}</style>
     </footer>
   );
 };

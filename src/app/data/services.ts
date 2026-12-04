@@ -23,7 +23,7 @@ export type ServiceCategory = {
 
 export const forfaitsIndividuelsGroups: ServiceGroup[] = [
   {
-    title: "Forfaits Individuels",
+    title: "Hammam",
     services: [
       {
         name: "Hammam + soin de visage + Massage",
@@ -70,7 +70,7 @@ export const soinsIntimesGroups: ServiceGroup[] = [
         price: "50 000 FCFA",
       },
       {
-        name: "Soin aisselles",
+        name: "Soin aisselles sans épilation",
         price: "20 000 FCFA",
       },
       {
@@ -80,6 +80,14 @@ export const soinsIntimesGroups: ServiceGroup[] = [
       {
         name: "Soin dos",
         price: "30 000 FCFA",
+      },
+      {
+        name: "Piercing avec boucle",
+        price: "35 000 FCFA",
+      },
+      {
+        name: "Bijoux dentaire",
+        price: "15 000 FCFA",
       },
     ],
   },
@@ -124,7 +132,7 @@ export const extensionCilsGroups: ServiceGroup[] = [
     ],
   },
   {
-    title: "Teinture",
+    title: "teinture cils ou sourcils",
     services: [
       {
         name: "Teinture cils",
@@ -148,10 +156,14 @@ export const extensionCilsGroups: ServiceGroup[] = [
 
 export const maquillagesGroups: ServiceGroup[] = [
   {
-    title: "Maquillages Permanents",
+    title: "Maquillages Permanents, Tattouages",
     services: [
       {
         name: "Microshading",
+        price: "100 000 FCFA",
+      },
+      {
+        name: "Microblanding",
         price: "100 000 FCFA",
       },
       {
@@ -162,14 +174,7 @@ export const maquillagesGroups: ServiceGroup[] = [
         name: "Candy lips",
         price: "150 000 FCFA",
       },
-      {
-        name: "Piercing avec boucle",
-        price: "35 000 FCFA",
-      },
-      {
-        name: "Bijoux dentaire",
-        price: "15 000 FCFA",
-      },
+      
       {
         name: "Grain de beauté",
         price: "30 000 FCFA",
@@ -181,15 +186,19 @@ export const maquillagesGroups: ServiceGroup[] = [
     services: [
       {
         name: "Maquillage Jour",
-        price: "20 000 FCFA",
+        price: "35 000 FCFA",
       },
       {
         name: "Maquillage soirée",
-        price: "30 000 FCFA",
+        price: "40 000 FCFA",
       },
       {
-        name: "Maquillage fiancée / mariée",
-        price: "50 000 FCFA",
+        name: "Maquillage Mariée",
+        price: "120 000 FCFA",
+      },
+      {
+        name: "Maquillage Mariée Domicile/Hotel",
+        price: "170 000 FCFA",
       },
     ],
   },
@@ -201,12 +210,12 @@ export const maquillagesGroups: ServiceGroup[] = [
 
 export const blanchissementDentaireGroups: ServiceGroup[] = [
   {
-    title: "Blanchissement Dentaire",
+    title: "Electrolyse (Epilation Definitive)",
     services: [
       {
-        name: "Deux séances obligatoires",
-        price: "200 000 FCFA",
-        description: "Traitement en 2 séances obligatoires.",
+        name: "Dix séances obligatoires",
+        price: "000 000 FCFA",
+        description: "Traitement en 10 séances obligatoires.",
       },
     ],
   },
@@ -218,7 +227,7 @@ export const blanchissementDentaireGroups: ServiceGroup[] = [
 
 export const laserGroups: ServiceGroup[] = [
   {
-    title: "Tarifs Laser",
+    title: "Epilation Laser",
     services: [
       { name: "Lèvre supérieures", price: "20 000 FCFA" },
       { name: "Joues", price: "30 000 FCFA" },
@@ -242,36 +251,95 @@ export const laserGroups: ServiceGroup[] = [
     title: "Forfaits Laser",
     services: [
       {
-        name: "Menton + cou",
-        price: "50 000 FCFA",
+        name: "Aisselles + maillot intégral+ jambe complet",
+        price: "195 000 FCFA",
       },
       {
-        name: "Lèvre + menton + joues",
-        price: "60 000 FCFA",
+        name: "Aisselles +maillot simple +demi jambe",
+        price: "120 000 FCFA",
       },
       {
-        name: "Lèvre + menton + joues + cou",
-        price: "70 000 FCFA",
+        name: "Aisselles +maillot Brésilien + demi bras",
+        price: "200 000 FCFA",
       },
       {
-        name: "Aisselles + maillot simple + demi-jambes",
-        price: "130 000 FCFA",
+        name: "Aisselles +maillot intégral +demi jambe +bras entier",
+        price: "200 000 FCFA",
+      },
+      
+      {
+        name: "Aisselles +maillot intégral +bras entier +jambe entier",
+        price: "230 000 FCFA",
+      },
+    ],
+  },
+];
+
+
+// ======================================================
+// 6. Cyre (TARIFS ET FORFAITS)
+// ======================================================
+
+export const laserCyreGroups: ServiceGroup[] = [
+  {
+    title: "Epilation Cyre Chaude",
+    services: [
+      { name: "Epilation sourcils", price: "7000 FCFA" },
+      { name: "Epilation Lèvre supérieures", price: "3000 FCFA" },
+      { name: "Epilation Narines", price: "3000 FCFA" },
+      { name: "Epilation Menton", price: "5000 FCFA" },
+      { name: "Epilation Visage Complet", price: "15 000 FCFA" },
+      { name: "Epilation Demi-bras", price: "8000 FCFA" },
+      { name: "Epilation Bras entiers", price: "10 000 FCFA" },
+      { name: "Epilation Aisselles", price: "5000 FCFA" },
+      { name: "Epilation Fesses", price: "8000 FCFA" },
+      { name: "Epilation Ventre", price: "5000 FCFA" },
+      { name: "Epilation Bras du dos", price: "5000 FCFA" },
+      { name: "Epilation Dos Complet", price: "10 000 FCFA" },
+      { name: "Epilation Demi-jambes", price: "8000 FCFA" },
+      { name: "Epilation Cuisses", price: "10 000 FCFA" },
+      { name: "Epilation Jambes Entières", price: "15 000 FCFA" },
+
+
+      { name: "Maillot simple", price: "8000 FCFA" },
+   
+      { name: "Maillot brésilien", price: "10 000 FCFA" },
+      { name: "Maillot intégral", price: "20 000 FCFA" },
+      { name: "Forfaits (aisselles, demi-bras, demi-jambes, maillot brésilien)", price: "30 000 FCFA" },
+      { name: "Forfaits (aisselles), bras-entier, jambes-entieres, maillot intégral", price: "45 000 FCFA" },
+    ],
+  },
+  {
+    title: "Epilation Homme",
+    services: [
+      {
+        name: "Sourcils",
+        price: "8000 FCFA",
       },
       {
-        name: "Aisselles + maillot échancré + demi-jambes",
-        price: "140 000 FCFA",
+        name: "Narines",
+        price: "5000 FCFA",
       },
       {
-        name: "Aisselles + maillot intégral + demi-jambes",
-        price: "165 000 FCFA",
+        name: "Aisselles",
+        price: "7000 FCFA",
       },
       {
-        name: "Aisselles + maillot simple + jambes complètes",
-        price: "185 000 FCFA",
+        name: "Demi-jambes",
+        price: "10 000 FCFA",
+      },
+      
+      {
+        name: "Dos",
+        price: "15 000 FCFA",
       },
       {
-        name: "Aisselles + maillot échancré + jambes complètes + menton",
-        price: "210 000 FCFA",
+        name: "Jambes Entières",
+        price: "18 000 FCFA",
+      },
+      {
+        name: "Epilation Beauty",
+        price: "20 000 FCFA",
       },
     ],
   },
@@ -595,7 +663,7 @@ export const soinsVisageGroups: ServiceGroup[] = [
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    title: "Forfaits Individuels",
+    title: "Hammam",
     groups: forfaitsIndividuelsGroups,
   },
   {
@@ -603,20 +671,24 @@ export const serviceCategories: ServiceCategory[] = [
     groups: soinsIntimesGroups,
   },
   {
-    title: "Extension de Cils (Teinture)",
+    title: "Extension de Cils et Teinture",
     groups: extensionCilsGroups,
   },
   {
-    title: "Maquillages",
+    title: "Maquillages Permanents, Tattouages",
     groups: maquillagesGroups,
   },
   {
-    title: "Blanchissement Dentaire",
+    title: "Electrolyse (Epilation Definitive)",
     groups: blanchissementDentaireGroups,
   },
   {
-    title: "Laser (Tarifs, forfait)",
+    title: "Epilation Laser",
     groups: laserGroups,
+  },
+  {
+    title: "Epilation Cyre Chaude",
+    groups: laserCyreGroups,
   },
   {
     title: "Massage Relaxants",
