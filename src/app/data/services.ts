@@ -26,29 +26,77 @@ export const forfaitsIndividuelsGroups: ServiceGroup[] = [
     title: "Hammam",
     services: [
       {
+        name: "Hammam classic + Savonnage",
+        price: "30 000 FCFA",
+      },
+      {
+        name: "Hammam + Enveloppement + Massage 1h de temps",
+        price: "85 000 FCFA",
+      },
+      {
         name: "Hammam + soin de visage + Massage",
         price: "95 000 FCFA",
       },
       {
-        name: "Hammam + Pédicure + Manucure",
-        price: "50 000 FCFA",
+        name: "Hammam + Pédicure Manucure + Soin de visage",
+        price: "80 000 FCFA",
       },
       {
         name: "Hammam + Enveloppement",
         price: "55 000 FCFA",
       },
       {
-        name: "Hammam + Massage",
-        price: "65 000 FCFA",
+        name: "Hammam + Massage 1h de temps",
+        price: "60 000 FCFA",
+      },
+      
+      {
+        name: "Gommage corps + Massage 1h de temps + Enveloppement",
+        price: "70 000 FCFA",
       },
       {
-        name: "Gommage + Massage",
-        price: "50 000 FCFA",
+        name: "Massage (30mn) + Pédicure Manucure",
+        price: "35 000 FCFA",
       },
       {
-        name: "Massage (30mn) + Pédicure",
-        price: "30 000 FCFA",
+        name: "Hammam + Enveloppement + Soin de visage + Massage + Pedicure Manucure",
+        price: "130 000 FCFA",
       },
+    ],
+  },
+  {
+    title: "Hammam Duo",
+    services: [
+      {
+        name: "Hammam + Enveloppement duo",
+        price: "110 000 FCFA",
+      },
+      {
+        name: "Hammam + Massage 1h de temps",
+        price: "120 000 FCFA",
+      },
+      {
+        name: "Hammam + Pedicure Manucure + Massage 1h de temps duo",
+        price: "160 000 FCFA",
+      },
+      {
+        name: "Hammam + Enveloppement + Massage 1h de temps duo",
+        price: "170 000 FCFA",
+      },
+      {
+        name: "Gommage corps + Massage duo",
+        price: "100 000 FCFA",
+      },
+      {
+        name: "Hammam + Massage 1h + soin de visage + enveloppement duo",
+        price: "230 000 FCFA",
+      },
+      
+      {
+        name: "Gommage corps + Massage 1h + soin de visage + Enveloppement duo",
+        price: "230 000 FCFA",
+      },
+  
     ],
   },
 ];
@@ -663,7 +711,7 @@ export const soinsVisageGroups: ServiceGroup[] = [
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    title: "Hammam",
+    title: "Hammam et Hammam Duo",
     groups: forfaitsIndividuelsGroups,
   },
   {
