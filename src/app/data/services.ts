@@ -204,7 +204,7 @@ export const extensionCilsGroups: ServiceGroup[] = [
 
 export const maquillagesGroups: ServiceGroup[] = [
   {
-    title: "Maquillages Permanents, Tattouages",
+    title: "Maquillages Permanents, Make up, Tattouages",
     services: [
       {
         name: "Microshading",
@@ -325,7 +325,7 @@ export const laserGroups: ServiceGroup[] = [
 
 
 // ======================================================
-// 6. Cyre (TARIFS ET FORFAITS)
+// 7. Cyre (TARIFS ET FORFAITS)
 // ======================================================
 
 export const laserCyreGroups: ServiceGroup[] = [
@@ -342,7 +342,7 @@ export const laserCyreGroups: ServiceGroup[] = [
       { name: "Epilation Aisselles", price: "5000 FCFA" },
       { name: "Epilation Fesses", price: "8000 FCFA" },
       { name: "Epilation Ventre", price: "5000 FCFA" },
-      { name: "Epilation Bras du dos", price: "5000 FCFA" },
+      { name: "Epilation Bas du dos", price: "7000 FCFA" },
       { name: "Epilation Dos Complet", price: "10 000 FCFA" },
       { name: "Epilation Demi-jambes", price: "8000 FCFA" },
       { name: "Epilation Cuisses", price: "10 000 FCFA" },
@@ -354,7 +354,7 @@ export const laserCyreGroups: ServiceGroup[] = [
       { name: "Maillot brésilien", price: "10 000 FCFA" },
       { name: "Maillot intégral", price: "20 000 FCFA" },
       { name: "Forfaits (aisselles, demi-bras, demi-jambes, maillot brésilien)", price: "30 000 FCFA" },
-      { name: "Forfaits (aisselles), bras-entier, jambes-entieres, maillot intégral", price: "45 000 FCFA" },
+      { name: "Forfaits (aisselles), bras-entier, jambes-entieres, maillot intégral", price: "48 000 FCFA" },
     ],
   },
   {
@@ -387,14 +387,14 @@ export const laserCyreGroups: ServiceGroup[] = [
       },
       {
         name: "Epilation Beauty",
-        price: "20 000 FCFA",
+        price: "25 000 FCFA",
       },
     ],
   },
 ];
 
 // ======================================================
-// 7. MASSAGES RELAXANTS
+// 8. MASSAGES RELAXANTS
 // ======================================================
 
 export const massagesRelaxantsGroups: ServiceGroup[] = [
@@ -442,7 +442,7 @@ export const massagesRelaxantsGroups: ServiceGroup[] = [
 ];
 
 // ======================================================
-// 8. ONGLERIE (DÉPOSE VERNIS ET ONGLE)
+// 9. ONGLERIE (DÉPOSE VERNIS ET ONGLE)
 // ======================================================
 
 export const onglerieGroups: ServiceGroup[] = [
@@ -502,54 +502,60 @@ export const onglerieGroups: ServiceGroup[] = [
 ];
 
 // ======================================================
-// 9. MANUCURE-PÉDICURE / HOMME
+// 10. MANUCURE-PÉDICURE / HOMME
 // ======================================================
 
 export const manicurePedicureHommeGroups: ServiceGroup[] = [
   {
     title: "Manucure-Pédicure / Homme",
     services: [
-      { name: "Manucure", price: "8 000 FCFA" },
-      { name: "Pédicure", price: "15 000 FCFA" },
+      { name: "Manucure Simple", price: "8 000 FCFA" },
+      { name: "Pédicure Simple", price: "15 000 FCFA" },
       { name: "Manucure / Pédicure", price: "20 000 FCFA" },
+      
       {
-        name: "Pédicure Secret beauty",
+        name: "Pédicure Detoxe des ondes negatifs",
         price: "25 000 FCFA",
       },
+       { name: "Pédicure Therapeutique", price: "25 000 FCFA" },
+      { name: "Pédicure Hydratant", price: "20 000 FCFA" },
+      { name: "Pédicure Anti-cravasse", price: "25 000 FCFA" },
     ],
-  },
+  },  
 ];
 
 // ======================================================
-// 10. PÉDICURE - MANUCURE
+// 11. PÉDICURE - MANUCURE
 // ======================================================
 
 export const pedicureManicureGroups: ServiceGroup[] = [
   {
-    title: "Pédicure - Manucure",
+    title: "Manucure-Pédicure / Femme",
     services: [
       { name: "Manucure Sans Vernis", price: "5 000 FCFA" },
-      { name: "Manucure Hydratation", price: "10 000 FCFA" },
+      { name: "Manucure Hydratant", price: "10 000 FCFA" },
       { name: "Manucure éclaircissante", price: "10 000 FCFA" },
-      { name: "Pédicure hydratation", price: "15 000 FCFA" },
+      { name: "Pédicure hydratant", price: "15 000 FCFA" },
       { name: "Pédicure paraffine lavande", price: "18 000 FCFA" },
-      { name: "Pédicure / Manucure", price: "15 000 FCFA" },
+      { name: "Pédicure / Manucure Simple", price: "15 000 FCFA" },
       {
-        name: "Pédicure / Manucure / Vernis simple",
-        price: "18 000 FCFA",
+        name: "Pédicure / Manucure / Vernis Simple",
+        price: "20 000 FCFA",
       },
       {
         name: "Pédicure / Manucure / henné",
         price: "20 000 FCFA",
       },
-      { name: "Pédicure Anti-crevasse", price: "25 000 FCFA" },
-      { name: "Pédicure Thérapeutique", price: "25 000 FCFA" },
-      { name: "Pose Vernis simple", price: "3 000 FCFA" },
-      { name: "Pose Henné", price: "3 000 FCFA" },
+      { name: "Pédicure Anti-crevasse", price: "20 000 FCFA" },
+      { name: "Pédicure Thérapeutique", price: "20 000 FCFA" },
       {
-        name: "Manucure avec semi permanent",
-        price: "10 000 FCFA",
+        name: "Pédicure Detoxe des ondes negatifs",
+        price: "20 000 FCFA",
       },
+      { name: "Pose Vernis Simple (Mains ou Pieds) ", price: "3 000 FCFA" },
+      { name: "Pose Vernis Semi Permanent (Mains ou Pieds)", price: "5 000 FCFA" },
+      { name: "Pose Henné (Mains ou Pieds)", price: "3 000 FCFA" },
+      
       {
         name: "Pédicure avec semi permanent",
         price: "15 000 FCFA",
@@ -593,7 +599,7 @@ export const pedicureManicureGroups: ServiceGroup[] = [
 ];
 
 // ======================================================
-// 11. SOINS DE VISAGE
+// 12. SOINS DE VISAGE
 // ======================================================
 
 export const soinsVisageGroups: ServiceGroup[] = [
@@ -623,12 +629,12 @@ export const soinsVisageGroups: ServiceGroup[] = [
         name: "Feuille extrait lumière collagène",
         price: "50 000 FCFA",
       },
-      { name: "Soin peeling anti-acné", price: "50 000 FCFA" },
-      { name: "Soin peeling anti-tache", price: "50 000 FCFA" },
+      { name: "Soin peeling anti-acné", price: "60 000 FCFA" },
+      { name: "Soin peeling anti-tache", price: "60 000 FCFA" },
       { name: "Soin BB glow", price: "50 000 FCFA" },
       { name: "Dermaplaning", price: "50 000 FCFA" },
-      { name: "Microdermabrasion", price: "50 000 FCFA" },
-      { name: "Soin microneedling", price: "60 000 FCFA" },
+      { name: "Microdermabrasion", price: "60 000 FCFA" },
+      { name: "Soin microneedling", price: "70 000 FCFA" },
     ],
   },
 
@@ -651,7 +657,7 @@ export const soinsVisageGroups: ServiceGroup[] = [
       { name: "Diagnostic visage", price: "10 000 FCFA" },
       { name: "Calendula", price: "35 000 FCFA" },
       { name: "Shaker cranberry", price: "45 000 FCFA" },
-      { name: "Shaker aloès", price: "45 000 FCFA" },
+      { name: "Shaker aloès", price: "50 000 FCFA" },
     ],
   },
 
@@ -661,7 +667,7 @@ export const soinsVisageGroups: ServiceGroup[] = [
     services: [
       {
         name: "Soin d'hydratation en profondeur",
-        price: "35 000 FCFA",
+        price: "40 000 FCFA",
       },
       {
         name: "Shaker acide hyaluronique",
@@ -669,15 +675,15 @@ export const soinsVisageGroups: ServiceGroup[] = [
       },
       {
         name: "Soin acide hyaluronique",
-        price: "50 000 FCFA",
+        price: "55 000 FCFA",
       },
       {
         name: "Lissant intensif + acide hyaluronique",
-        price: "50 000 FCFA",
+        price: "60 000 FCFA",
       },
       {
         name: "Feuille collagène à l'acide hyaluronique",
-        price: "50 000 FCFA",
+        price: "60 000 FCFA",
       },
     ],
   },
@@ -686,23 +692,74 @@ export const soinsVisageGroups: ServiceGroup[] = [
   {
     title: "Anti-âges",
     services: [
-      { name: "Soin contour des yeux", price: "20 000 FCFA" },
-      {
-        name: "Soin coup d'éclat (30mn)",
-        price: "20 000 FCFA",
-      },
+      { name: "Soin contour des yeux", price: "25 000 FCFA" },
+      
       { name: "Shaker Kiwi", price: "45 000 FCFA" },
-      { name: "Pure énergie caviar", price: "50 000 FCFA" },
+      { name: "Pure énergie caviar", price: "60 000 FCFA" },
       {
         name: "Feuille collagène à l'extrait de caviar",
         price: "60 000 FCFA",
       },
       {
         name: "Soin caviar, 2 masques",
-        price: "70 000 FCFA",
+        price: "85 000 FCFA",
       },
     ],
   },
+];
+
+
+
+// ======================================================
+// 13. Enveloppements du corps
+// ======================================================
+
+export const enveloppes: ServiceGroup[] = [
+  {
+    title: "Enveloppements du corps",
+    services: [
+      { name: "Fruit Rouge", price: "25 000 FCFA" },
+      { name: "Rhassoul Miel Citron", price: "25 000 FCFA" },
+      { name: "Rhassoul Fleur d'Orange", price: "25 000 FCFA" },
+      
+      {
+        name: "Argile Rouge",
+        price: "25 000 FCFA",
+      },
+       { name: "Argile Verte", price: "25 000 FCFA" },
+      { name: "Argile Blanche", price: "25 000 FCFA" },
+      { name: "Argile Verte-Menthe", price: "25 000 FCFA" },
+      { name: "Nila", price: "30 000 FCFA" },
+      { name: "Poudre d'Or", price: "30 000 FCFA" },
+    ],
+  },  
+];
+
+
+// ======================================================
+// 14. Enveloppements du corps
+// ======================================================
+
+export const gommages: ServiceGroup[] = [
+  {
+    title: "Gommages",
+    services: [
+      { name: "Sable du desert", price: "20 000 FCFA" },
+      { name: "A la pierre", price: "20 000 FCFA" },
+      { name: "Au café", price: "20 000 FCFA" },
+      { name: "Au sel argume", price: "20 000 FCFA" },
+      { name: "A la fleur d'orange", price: "20 000 FCFA" },
+
+      { name: "Coco Argan", price: "20 000 FCFA" },
+      {
+        name: "Vitamine C",
+        price: "30 000 FCFA",
+      },
+       { name: "4 * 4 Gold", price: "35 000 FCFA" },
+      { name: "Eclaircissant", price: "50 000 FCFA" },
+      
+    ],
+  },  
 ];
 
 // ======================================================
@@ -757,6 +814,15 @@ export const serviceCategories: ServiceCategory[] = [
   {
     title: "Soins de visage",
     groups: soinsVisageGroups,
+  },
+
+  {
+    title: "Enveloppements du corps",
+    groups: enveloppes,
+  },
+  {
+    title: "Gommages",
+    groups: gommages,
   },
 ];
 

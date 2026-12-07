@@ -35,6 +35,14 @@ function getServiceImage(categoryTitle: string): string {
     return "/laserr.jpeg";
   }
 
+  if (category.includes("gommages")) {
+    return "/gommage.jpeg";
+  }
+
+  if (category.includes("enveloppements")) {
+    return "/enveloppement.jpeg";
+  }
+
   if (category.includes("cire") || category.includes("cyre")) {
     return "/cyree.jpeg";
   }

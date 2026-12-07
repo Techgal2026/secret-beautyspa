@@ -421,6 +421,7 @@ const styles: {
   headerContainer: {
     maxWidth: "700px",
     margin: "0 auto 30px auto",
+    
   },
 
   dividerWrapper: {

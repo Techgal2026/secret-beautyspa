@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Footer from "../../components/Footer";
-
 import Navbar from "../../components/Navbar";
+
 export default function AboutPage() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -29,16 +29,16 @@ export default function AboutPage() {
 
   return (
     <main style={styles.main}>
-        <Navbar />
-      {/* --- BANNIÈRE D'EN-TÊTE AVEC LOGO --- */}
+      <Navbar />
+
+      {/* --- BANNIÈRE D'EN-TÊTE --- */}
       <section style={styles.heroBanner}>
         <div style={styles.heroOverlay}>
           <div style={styles.heroContent}>
-            
             <span style={styles.heroSubtitle}>SECRET BEAUTY & SPA • DAKAR</span>
             <h1 style={styles.heroTitle}>Notre Histoire</h1>
             <p style={styles.heroDescription}>
-              Un havre de paix et d'élégance né d'une passion pour le bien-être et le soin de soi.
+              Un havre de paix et d&apos;élégance né d&apos;une passion pour le bien-être et le soin de soi.
             </p>
           </div>
         </div>
@@ -85,28 +85,52 @@ export default function AboutPage() {
 
         <div className="about-container" style={styles.container}>
           {/* COLONNE GAUCHE : PHOTOS */}
-          <div className={`about-left-column animate-fade-up delay-1 ${isVisible ? "visible" : ""}`} style={styles.leftColumn}>
+          <div
+            className={`about-left-column animate-fade-up delay-1 ${isVisible ? "visible" : ""}`}
+            style={styles.leftColumn}
+          >
             <div className="main-image-wrapper" style={styles.mainImageWrapper}>
-              <img src="/a2.jpg" alt="Cadre apaisant de l'institut" style={styles.mainImage} loading="lazy" />
+              <img
+                src="/a2.jpg"
+                alt="Cadre apaisant de l'institut"
+                style={styles.mainImage}
+                loading="lazy"
+              />
             </div>
             <div className="overlay-image-card" style={styles.overlayImageCard}>
-              <img src="/a3.jpg" alt="Détails des soins Secret Beauty" style={styles.overlayImage} loading="lazy" />
+              <img
+                src="/a3.jpg"
+                alt="Détails des soins Secret Beauty"
+                style={styles.overlayImage}
+                loading="lazy"
+              />
             </div>
           </div>
 
           {/* COLONNE DROITE : L'HISTOIRE DU SPA */}
-          <div className={`about-right-column animate-fade-up delay-2 ${isVisible ? "visible" : ""}`} style={styles.rightColumn}>
+          <div
+            className={`about-right-column animate-fade-up delay-2 ${isVisible ? "visible" : ""}`}
+            style={styles.rightColumn}
+          >
             <div style={styles.brandBadge}>
-              
               <span style={styles.subtitle}>À propos de Secret Beauty &amp; Spa</span>
             </div>
 
-            <h2 className="main-title" style={styles.mainTitle}>Une histoire dédiée à la beauté et au bien-être.</h2>
+            <h2 className="main-title" style={styles.mainTitle}>
+              Une histoire dédiée à la beauté et au bien-être.
+            </h2>
 
             {/* Séparateur décoratif */}
             <div style={styles.dividerContainer}>
               <span style={styles.dottedLine}>- - - - -</span>
-              <svg width="26" height="20" viewBox="0 0 24 20" fill="#6C534E" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg
+                width="26"
+                height="20"
+                viewBox="0 0 24 20"
+                fill="#6C534E"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
                 <path d="M12 0C9.5 6 9.5 14 12 20C14.5 14 14.5 6 12 0Z" />
                 <path d="M11 6C6 2 2 4 1 11C6 11 10 9 11.5 6Z" />
                 <path d="M13 6C18 2 22 4 23 11C18 11 14 9 12.5 6Z" />
@@ -145,29 +169,26 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: "#2A2421",
   },
   heroBanner: {
-    backgroundColor: "#2A2421",
-    backgroundImage: "linear-gradient(rgba(42, 36, 33, 0.88), rgba(42, 36, 33, 0.88)), url('/ab.jpg')",
+    backgroundColor: "#ead5ca",
+    backgroundImage: "linear-gradient(rgba(234, 213, 202, 0.88), rgba(234, 213, 202, 0.88)), url('/ab.jpg')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     padding: "90px 20px 70px 20px",
     textAlign: "center",
-    color: "#ffffff",
+    color: "#4A3B32",
+    borderBottom: "1px solid #d9bfb0",
   },
   heroOverlay: {
     maxWidth: "800px",
     margin: "0 auto",
   },
-  heroLogo: {
-    maxHeight: "80px",
-    width: "auto",
-    marginBottom: "20px",
-    objectFit: "contain",
-  },
+  heroContent: {},
   heroSubtitle: {
     fontSize: "13px",
     letterSpacing: "2px",
     textTransform: "uppercase",
-    color: "#C19A90",
+    color: "#6C534E",
+    fontWeight: "600",
     marginBottom: "12px",
     display: "block",
     fontFamily: "system-ui, -apple-system, sans-serif",
@@ -175,13 +196,14 @@ const styles: { [key: string]: React.CSSProperties } = {
   heroTitle: {
     fontSize: "46px",
     fontWeight: "600",
+    color: "#4A3B32",
     marginBottom: "16px",
     lineHeight: "1.2",
   },
   heroDescription: {
     fontSize: "16px",
     lineHeight: "1.7",
-    color: "#E5DCD8",
+    color: "#5E4B40",
     fontFamily: "system-ui, -apple-system, sans-serif",
   },
   section: {
@@ -244,11 +266,6 @@ const styles: { [key: string]: React.CSSProperties } = {
     alignItems: "center",
     gap: "10px",
     marginBottom: "8px",
-  },
-  inlineLogo: {
-    height: "30px",
-    width: "auto",
-    objectFit: "contain",
   },
   subtitle: {
     fontSize: "14px",
