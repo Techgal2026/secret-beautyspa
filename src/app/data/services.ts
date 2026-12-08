@@ -1,5 +1,6 @@
 
 export const WHATSAPP_NUMBER = "221786346377"; 
+export const WHATSAPP_NUMBER2 = "221776913230"; 
 
 export type Service = {
   name: string;

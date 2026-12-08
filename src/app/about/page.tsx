@@ -12,6 +12,14 @@ import Navbar from "../../components/Navbar";
 function AboutCarousel() {
   const images = [
     {
+      src: "/a.jpg",
+      alt: "Cadre apaisant de Secret Beauty & Spa",
+    },
+    {
+      src: "/a4.jpg",
+      alt: "Les soins de Secret Beauty & Spa",
+    },
+    {
       src: "/a2.jpg",
       alt: "Cadre apaisant de Secret Beauty & Spa",
     },

@@ -6,6 +6,7 @@ import Nav from "@/components/Navbar";
 // IMPORTANT : adapte ce chemin si data.ts se trouve dans un autre dossier.
 import {
   WHATSAPP_NUMBER,
+  WHATSAPP_NUMBER2,
   serviceCategories,
   type Service,
 } from "../data/services";
@@ -113,7 +114,7 @@ export default function ReservationPage() {
 
   const [selectionError, setSelectionError] = useState("");
 
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [whatsappUrls, setWhatsappUrls] = useState<{ number: string; url: string }[]>([]);
 
   const [copiedPhone, setCopiedPhone] = useState(false);
 
@@ -172,7 +173,7 @@ export default function ReservationPage() {
     setSelectionError("");
     setIsOpen(false);
     setSearch("");
-    setWhatsappUrl("");
+    setWhatsappUrls([]);
     setCopiedPhone(false);
   };
 
@@ -205,11 +206,22 @@ export default function ReservationPage() {
 
     const encodedText = encodeURIComponent(message);
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+    const urls = [
+      {
+        number: WHATSAPP_NUMBER,
+        url: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`,
+      },
+      {
+        number: WHATSAPP_NUMBER2,
+        url: `https://wa.me/${WHATSAPP_NUMBER2}?text=${encodedText}`,
+      },
+    ];
 
-    setWhatsappUrl(url);
+    setWhatsappUrls(urls);
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Ouvre la première conversation. Le client pourra ensuite ouvrir
+    // la deuxième depuis le lien affiché sur la page.
+    window.open(urls[0].url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -544,21 +556,28 @@ export default function ReservationPage() {
             </button>
 
             {/* LIEN DE SECOURS WHATSAPP */}
-            {whatsappUrl && (
+            {whatsappUrls.length > 0 && (
               <div className="rounded-[14px] border border-[#EAE3DE] bg-[#FAF7F5] p-4 text-center">
-                <p className="m-0 mb-3 text-[12px] text-[#2A2421]">
-                  Si WhatsApp ne s&apos;est pas ouvert automatiquement, cliquez
-                  sur le bouton ci-dessous.
+                <p className="m-0 mb-3 text-[12px] leading-[1.6] text-[#2A2421]">
+                  La réservation est prête. Après avoir envoyé le message au
+                  premier contact, revenez ici pour l&apos;envoyer au deuxième.
+                  Vous pouvez aussi utiliser ces liens si WhatsApp ne s&apos;est
+                  pas ouvert automatiquement.
                 </p>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-[20px] bg-[#25D366] px-5 py-[11px] text-[12px] font-semibold text-white no-underline transition-opacity duration-200 hover:opacity-90 motion-reduce:transition-none"
-                >
-                  Ouvrir WhatsApp
-                </a>
+                <div className="flex flex-col gap-2">
+                  {whatsappUrls.map((item, index) => (
+                    <a
+                      key={item.number}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-[20px] bg-[#25D366] px-5 py-[11px] text-[12px] font-semibold text-white no-underline transition-opacity duration-200 hover:opacity-90 motion-reduce:transition-none"
+                    >
+                      Envoyer au {index === 0 ? "1er" : "2e"} WhatsApp
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
           </form>

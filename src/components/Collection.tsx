@@ -24,7 +24,7 @@ function getServiceImage(categoryTitle: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 
   if (category.includes("hammam")) {
-    return "/hammamm.jpeg";
+    return "/a4.jpg";
   }
 
   if (category.includes("massage") || category.includes("relax")) {
