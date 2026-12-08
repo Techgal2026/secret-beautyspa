@@ -252,6 +252,9 @@ export const maquillagesGroups: ServiceGroup[] = [
   },
 ];
 
+
+
+
 // ======================================================
 // 5. BLANCHISSEMENT DENTAIRE
 // ======================================================
@@ -528,7 +531,7 @@ export const manicurePedicureHommeGroups: ServiceGroup[] = [
 // 11. PÉDICURE - MANUCURE
 // ======================================================
 
-export const pedicureManicureGroups: ServiceGroup[] = [
+export const pediManiGroups: ServiceGroup[] = [
   {
     title: "Manucure-Pédicure / Femme",
     services: [
@@ -784,6 +787,10 @@ export const serviceCategories: ServiceCategory[] = [
     groups: maquillagesGroups,
   },
   {
+    title: "Make up",
+    groups: maquillagesGroups,
+  },
+  {
     title: "Electrolyse (Epilation Definitive)",
     groups: blanchissementDentaireGroups,
   },
@@ -804,12 +811,12 @@ export const serviceCategories: ServiceCategory[] = [
     groups: onglerieGroups,
   },
   {
-    title: "Manicure-Pedicure/Homme",
+    title: "Pedicure Manicure Homme",
     groups: manicurePedicureHommeGroups,
   },
   {
-    title: "Pedicure Manicure",
-    groups: pedicureManicureGroups,
+    title: "Pedicure Manicure Femme",
+    groups: pediManiGroups,
   },
   {
     title: "Soins de visage",

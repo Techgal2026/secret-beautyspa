@@ -24,7 +24,7 @@ function getServiceImage(categoryTitle: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 
   if (category.includes("hammam")) {
-    return "/hammam.jpeg";
+    return "/hammamm.jpeg";
   }
 
   if (category.includes("massage") || category.includes("relax")) {
@@ -36,11 +36,11 @@ function getServiceImage(categoryTitle: string): string {
   }
 
   if (category.includes("gommages")) {
-    return "/gommage.jpeg";
+    return "/gommages.jpeg";
   }
 
   if (category.includes("enveloppements")) {
-    return "/enveloppement.jpeg";
+    return "/enveloppements.jpeg";
   }
 
   if (category.includes("cire") || category.includes("cyre")) {
@@ -52,6 +52,10 @@ function getServiceImage(categoryTitle: string): string {
   }
 
   if (category.includes("maquillage") || category.includes("tattouage")) {
+    return "/s777.jpeg";
+  }
+
+  if (category.includes("make up")) {
     return "/s77.jpeg";
   }
 
@@ -59,12 +63,15 @@ function getServiceImage(categoryTitle: string): string {
     return "/ongles.jpeg";
   }
 
-  if (category.includes("manicure") || category.includes("pedicure")) {
-    return "/pedimani.jpeg";
+  if (category.includes("pedicure manicure homme") ) {
+    return "/pedimanii.jpeg";
+  }
+  if (category.includes("Pedicure Manicure Femme") || category.includes("pedicure")) {
+    return "/pedimaniii.jpeg";
   }
 
   if (category.includes("visage")) {
-    return "/soin.jpeg";
+    return "/soinn.jpeg";
   }
 
   if (category.includes("blanchissement")) {
@@ -72,7 +79,7 @@ function getServiceImage(categoryTitle: string): string {
   }
 
   if (category.includes("soin")) {
-    return "/soinii.jpeg";
+    return "/soiniii.jpeg";
   }
 
   return "/forfait.jpeg";
