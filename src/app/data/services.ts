@@ -230,6 +230,16 @@ export const maquillagesGroups: ServiceGroup[] = [
       },
     ],
   },
+  
+];
+
+
+// ======================================================
+// 4. MAQUILLAGES
+// ======================================================
+
+export const maquillagesMakeGroups: ServiceGroup[] = [
+  
   {
     title: "Maquillages Make up",
     services: [
@@ -252,6 +262,7 @@ export const maquillagesGroups: ServiceGroup[] = [
     ],
   },
 ];
+
 
 
 
@@ -522,7 +533,7 @@ export const manicurePedicureHommeGroups: ServiceGroup[] = [
         price: "25 000 FCFA",
       },
        { name: "Pédicure Therapeutique", price: "25 000 FCFA" },
-      { name: "Pédicure Hydratant", price: "20 000 FCFA" },
+      { name: "Pédicure Hydratant", price: "25 000 FCFA" },
       { name: "Pédicure Anti-cravasse", price: "25 000 FCFA" },
     ],
   },  
@@ -539,8 +550,8 @@ export const pediManiGroups: ServiceGroup[] = [
       { name: "Manucure Sans Vernis", price: "5 000 FCFA" },
       { name: "Manucure Hydratant", price: "10 000 FCFA" },
       { name: "Manucure éclaircissante", price: "10 000 FCFA" },
-      { name: "Pédicure hydratant", price: "15 000 FCFA" },
-      { name: "Pédicure paraffine lavande", price: "18 000 FCFA" },
+      { name: "Pédicure hydratant", price: "20 000 FCFA" },
+      { name: "Pédicure paraffine lavande", price: "20 000 FCFA" },
       { name: "Pédicure / Manucure Simple", price: "15 000 FCFA" },
       {
         name: "Pédicure / Manucure / Vernis Simple",
@@ -789,7 +800,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     title: "Make up",
-    groups: maquillagesGroups,
+    groups: maquillagesMakeGroups,
   },
   {
     title: "Electrolyse (Epilation Definitive)",

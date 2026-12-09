@@ -12,6 +12,10 @@ import Navbar from "../../components/Navbar";
 function AboutCarousel() {
   const images = [
     {
+      src: "/a7.jpeg",
+      alt: "Cadre apaisant de Secret Beauty & Spa",
+    },
+    {
       src: "/a.jpg",
       alt: "Cadre apaisant de Secret Beauty & Spa",
     },
@@ -243,11 +247,33 @@ export default function AboutPage() {
 
             {/* CITATION */}
 
-            <blockquote className="border-l-2 border-[#544B45] pl-5 mb-[25px] text-[15px] italic leading-[1.8] text-[#544B45]">
-              « La véritable beauté commence lorsque l&apos;on prend le temps
-              de prendre soin de soi. Offrez-vous un instant de détente, de
-              douceur et de bien-être. »
-            </blockquote>
+            {/* CITATION ET MOT DE LA CEO */}
+
+<div className="flex flex-col sm:flex-row gap-5 mb-[25px]">
+
+  {/* CITATION */}
+  <blockquote className="flex-1 border-l-2 border-[#544B45] pl-5 text-[15px] italic leading-[1.8] text-[#544B45]">
+    « La véritable beauté commence lorsque l'on prend le temps
+    de prendre soin de soi. Offrez-vous un instant de détente, de
+    douceur et de bien-être. »
+  </blockquote>
+
+  {/* SIGNATURE CEO */}
+  <div className="sm:w-[180px] sm:border-l sm:border-[#d9bfb0] sm:pl-5 flex flex-col justify-center">
+    <span className="text-[10px] uppercase tracking-[2px] text-[#C19A90] font-sans mb-2">
+      Un mot de la CEO
+    </span>
+
+    <p className="text-[15px] font-semibold text-[#544B45] font-sans">
+      Madame Tiane Fall
+    </p>
+
+    <span className="text-[12px] text-[#776E65] font-sans mt-1">
+      CEO – Secret Beauty & Spa
+    </span>
+  </div>
+
+</div>
 
             {/* PARAGRAPHE 2 */}
 
