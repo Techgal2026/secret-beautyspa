@@ -337,11 +337,11 @@ const About: React.FC = () => {
           <div className="about-schedule">
             <div className="about-schedule-item">
               <Clock size={16} />
-              <span>Lun - Ven : 09h00 – 22h00</span>
+              <span>Lun - Sam : 09h00 – 20h00</span>
             </div>
             <div className="about-schedule-item">
               <Clock size={16} />
-              <span>Samedi : 09h00 – 20h00</span>
+              <span>Dimanche : Fermé</span>
             </div>
           </div>
 
