@@ -64,7 +64,7 @@ const Why: React.FC = () => {
     {
       id: 2,
       icon: Award,
-      value: 15,
+      value: 7,
       suffix: "+",
       description:
         "Années d'expertise consacrées à la beauté, aux soins du visage et au bien-être.",
@@ -72,7 +72,7 @@ const Why: React.FC = () => {
     {
       id: 3,
       icon: Sparkles,
-      value: 30,
+      value: 16,
       suffix: "+",
       description:
         "Soins et rituels sur mesure conçus spécialement pour sublimer votre peau.",
