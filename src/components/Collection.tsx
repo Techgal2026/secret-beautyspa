@@ -82,6 +82,10 @@ function getServiceImage(categoryTitle: string): string {
     return "/soiniii.jpeg";
   }
 
+  if (category.includes("electrolyse")) {
+    return "/elec.jpeg";
+  }
+
   return "/forfait.jpeg";
 }
 

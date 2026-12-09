@@ -613,6 +613,21 @@ export const pediManiGroups: ServiceGroup[] = [
   },
 ];
 
+
+// ======================================================
+// 11. PÉDICURE - MANUCURE
+// ======================================================
+
+export const electrolyse: ServiceGroup[] = [
+  {
+    title: "Manucure-Pédicure / Femme",
+    services: [
+      { name: "Electrolyse (Epilation Definitive)", price: "000 000 FCFA" },
+    ],
+  },
+];
+
+
 // ======================================================
 // 12. SOINS DE VISAGE
 // ======================================================
