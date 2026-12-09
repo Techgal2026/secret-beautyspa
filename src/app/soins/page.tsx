@@ -20,6 +20,7 @@ interface ServiceCategory {
   items?: ServiceItem[];
   subsections?: {
     subtitle: string;
+    description?: string;
     items: ServiceItem[];
   }[];
 }
@@ -42,11 +43,11 @@ const servicesData: ServiceCategory[] = serviceCategories.map(
 
     subsections: category.groups.map((group) => ({
       subtitle: group.title,
+      description: group.description,
 
       items: group.services.map((service) => ({
         name: service.name,
         price: service.price,
-        description: service.description,
       })),
     })),
   })
@@ -57,11 +58,7 @@ function buildWhatsAppUrl(
   item: ServiceItem,
   categoryTitle: string
 ): string {
-  const details = item.description
-    ? ` (${item.description})`
-    : "";
-
-  const message = `Bonjour Secret Beauty & Spa, je souhaite réserver le soin : ${item.name}${details} — Tarif : ${item.price} (${categoryTitle}).`;
+  const message = `Bonjour Secret Beauty & Spa, je souhaite réserver le soin : ${item.name} — Tarif : ${item.price} (${categoryTitle}).`;
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     message
@@ -103,12 +100,6 @@ export default function SpaBeautyMenuPage() {
             <span style={styles.itemName}>
               {item.name}
             </span>
-
-            {item.description && (
-              <span style={styles.itemDesc}>
-                {item.description}
-              </span>
-            )}
           </div>
 
           <div style={styles.itemRightGroup}>
@@ -339,6 +330,7 @@ export default function SpaBeautyMenuPage() {
                   className="service-card-content"
                   style={styles.cardContent}
                 >
+                  {/* Services simples */}
                   {category.items &&
                     renderServiceRows(
                       category.items,
@@ -346,26 +338,41 @@ export default function SpaBeautyMenuPage() {
                       `${category.id}-item`
                     )}
 
+                  {/* Sous-sections */}
                   {category.subsections && (
                     <div style={styles.subsectionsWrapper}>
-                      {category.subsections.map(
-                        (sub, sIdx) => (
-                          <div
-                            key={`${category.id}-sub-${sIdx}`}
-                            style={styles.subsectionBlock}
-                          >
-                            <h4 style={styles.subTitle}>
-                              {sub.subtitle}
-                            </h4>
+                      {category.subsections.map((sub, sIdx) => (
+                        <div
+                          key={`${category.id}-sub-${sIdx}`}
+                          style={styles.subsectionBlock}
+                        >
+                          <h4 style={styles.subTitle}>
+                            {sub.subtitle}
+                          </h4>
 
-                            {renderServiceRows(
-                              sub.items,
-                              category.title,
-                              `${category.id}-${sIdx}-item`
-                            )}
-                          </div>
-                        )
-                      )}
+                          {/* Description unique du groupe */}
+                          {sub.description && (
+                            <p
+                              style={{
+                                fontSize: "12px",
+                                lineHeight: "1.8",
+                                color: "#685347",
+                                fontFamily: "sans-serif",
+                                margin: "5px 0 10px",
+                                textAlign: "justify",
+                              }}
+                            >
+                              {sub.description}
+                            </p>
+                          )}
+
+                          {renderServiceRows(
+                            sub.items,
+                            category.title,
+                            `${category.id}-${sIdx}-item`
+                          )}
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>
@@ -421,7 +428,6 @@ const styles: {
   headerContainer: {
     maxWidth: "700px",
     margin: "0 auto 30px auto",
-    
   },
 
   dividerWrapper: {
@@ -589,12 +595,6 @@ const styles: {
     fontSize: "13px",
     color: "#3E3028",
     fontWeight: "500",
-    fontFamily: "sans-serif",
-  },
-
-  itemDesc: {
-    fontSize: "11px",
-    color: "#685347",
     fontFamily: "sans-serif",
   },
 

@@ -10,8 +10,11 @@ export type Service = {
 
 export type ServiceGroup = {
   title: string;
+  description?: string;
   services: Service[];
 };
+
+
 
 export type ServiceCategory = {
   title: string;
@@ -274,11 +277,21 @@ export const maquillagesMakeGroups: ServiceGroup[] = [
 export const blanchissementDentaireGroups: ServiceGroup[] = [
   {
     title: "Electrolyse (Epilation Definitive)",
+
+    description: "L’électrolyse est une méthode d’épilation permanente qui vise à éliminer définitivement les poils non désirés. Contrairement à d’autres méthodes temporaires d’épilation, telles que le rasage, l’épilation à la cire ou le laser, l’électrolyse détruit le follicule pileux, ce qui empêche la repousse des poils. Bien que plusieurs séances puissent être nécessaires pour traiter efficacement une zone donnée en raison de la croissance cyclique des poils, l’objectif final de l’électrolyse est l’élimination permanente des poils.",
+
     services: [
       {
-        name: "Dix séances obligatoires",
-        price: "000 000 FCFA",
-        description: "Traitement en 10 séances obligatoires.",
+        name: "15 minutes",
+        price: "15 000 FCFA",
+      },
+      {
+        name: "30 minutes",
+        price: "25 000 FCFA",
+      },
+      {
+        name: "1 heure",
+        price: "45 000 FCFA",
       },
     ],
   },
