@@ -265,7 +265,7 @@ export default function AboutPage() {
     </span>
 
     <p className="text-[15px] font-semibold text-[#544B45] font-sans">
-      Madame Tiane Fall
+      Madame THIANE FALL
     </p>
 
     <span className="text-[12px] text-[#776E65] font-sans mt-1">
