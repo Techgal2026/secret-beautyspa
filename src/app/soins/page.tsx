@@ -262,15 +262,7 @@ export default function SpaBeautyMenuPage() {
               sur-mesure.
             </p>
 
-            <div style={{ marginTop: "20px" }}>
-              <button
-                type="button"
-                onClick={() => handleOpenModal()}
-                style={styles.globalBookingBtn}
-              >
-                Faire une réservation personnalisée
-              </button>
-            </div>
+            
           </div>
 
           {/* Filtres par catégorie */}
