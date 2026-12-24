@@ -41,13 +41,13 @@ export default function TestimonialsSection() {
 
           {/* Citation en français */}
           <p className="max-w-md text-sm md:text-base text-gray-600 font-light leading-relaxed mb-8">
-            Une expérience d'un raffinement rare. Le soin apporté aux détails et la sérénité des lieux dépassent toutes les attentes. Un véritable havre de paix que je recommande vivement.
+            Je trouve l'institut toujours aussi bien : l'hygiène, l'accueil, le sens de l'organisation et le professionnalisme sont toujours au rendez-vous
           </p>
 
           {/* Photo du client */}
           <div className="w-14 h-14 rounded-full overflow-hidden mb-3 border border-[#b58055]/30">
             <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250"
+              src="/temoignages.png"
               alt="Bernard Dubois"
               className="w-full h-full object-cover"
             />

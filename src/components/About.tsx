@@ -308,7 +308,7 @@ const About: React.FC = () => {
 
           <div className="about-image-front">
             <img
-              src="/about6.jpeg"
+              src="/soinn.jpeg"
               alt="Soin du visage et bien-être - Secret Beauty & Spa"
               loading="lazy"
             />
