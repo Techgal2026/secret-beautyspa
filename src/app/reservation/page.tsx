@@ -12,7 +12,7 @@ import {
 } from "../data/services";
 
 const PAYMENT_PHONE_DISPLAY = "+221 78 634 63 77";
-const DEPOSIT_AMOUNT = "5 000 FCFA";
+const DEPOSIT_AMOUNT = "10 000 FCFA";
 
 type SelectedService = {
   id: string;
